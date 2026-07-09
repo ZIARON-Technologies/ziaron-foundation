@@ -1,32 +1,32 @@
-# ZIARON Foundation
+# Fundación de ZIARON
 
-Foundational documentation, strategy, architecture, branding, product vision and technical decisions for ZIARON Technologies.
+Documentación fundamental, estrategia, arquitectura, branding, visión del producto y decisiones técnicas para ZIARON Technologies.
 
-## Purpose
+## Objetivo
 
-This repository contains the foundational documentation for ZIARON, including company vision, product strategy, engineering principles, architecture, roadmap and internal decision records.
+Este repositorio contiene la documentación fundamental de ZIARON, incluyendo la visión de la empresa, la estrategia de producto, los principios de ingeniería, la arquitectura, la hoja de ruta y los registros de decisiones internas.
 
-## Main Areas
+## Áreas principales
 
-- Company
+- Empresa
 - Branding
-- Products
-- Restaurant OS
-- Architecture
-- Engineering
-- Infrastructure
-- Business
-- Roadmap
-- Database
+- Productos
+- Sistema operativo para restaurantes
+- Arquitectura
+- Ingeniería
+- Infraestructura
+- Negocio
+- Hoja de ruta
+- Base de datos
 - API
-- Identity
-- Billing
-- Security
+- Identidad
+- Facturación
+- Seguridad
 - DevOps
-- Design System
-- AI
-- Decisions
+- Sistema de diseño
+- IA
+- Decisiones
 
-## Status
+## Estado
 
-Living foundation document. This repository will evolve as ZIARON Technologies defines and builds its product ecosystem.
+Documento base dinámico. Este repositorio evolucionará a medida que ZIARON Technologies defina y desarrolle su ecosistema de productos.
