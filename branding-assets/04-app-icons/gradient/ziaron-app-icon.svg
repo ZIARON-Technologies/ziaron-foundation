@@ -1,0 +1,32 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M86.3594 86.3594H425.64L86.3594 425.64H425.64" stroke="url(#paint0_linear_303_507)" stroke-width="44.5912" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="86.3595" cy="86.3595" r="42.6525" fill="#8B5CF6"/>
+<circle cx="86.3595" cy="86.3589" r="21.3262" fill="#07070F"/>
+<circle cx="86.3595" cy="86.3598" r="8.53049" fill="#8B5CF6"/>
+<circle cx="425.641" cy="86.3595" r="42.6525" fill="#6366F1"/>
+<circle cx="425.641" cy="86.3589" r="21.3262" fill="#07070F"/>
+<circle cx="425.64" cy="86.3598" r="8.53049" fill="#6366F1"/>
+<circle cx="86.3595" cy="425.641" r="42.6525" fill="#4F7FFF"/>
+<circle cx="86.3595" cy="425.64" r="21.3262" fill="#07070F"/>
+<circle cx="86.3595" cy="425.641" r="8.53049" fill="#4F7FFF"/>
+<circle cx="425.641" cy="425.641" r="42.6525" fill="#06B6D4"/>
+<circle cx="425.641" cy="425.64" r="21.3262" fill="#07070F"/>
+<circle cx="425.64" cy="425.641" r="8.53049" fill="#06B6D4"/>
+<circle cx="256" cy="256" r="38.775" fill="#07070F" stroke="#6366F1" stroke-width="3.8775"/>
+<circle cx="256" cy="256" r="25.2037" fill="url(#paint1_radial_303_507)"/>
+<circle cx="256" cy="256" r="4.84687" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_303_507" x1="136.028" y1="136.028" x2="375.972" y2="375.972" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8B5CF6"/>
+<stop offset="0.35" stop-color="#6366F1"/>
+<stop offset="0.65" stop-color="#4F7FFF"/>
+<stop offset="1" stop-color="#06B6D4"/>
+</linearGradient>
+<radialGradient id="paint1_radial_303_507" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 256) scale(25.2037)">
+<stop stop-color="white"/>
+<stop offset="0.35" stop-color="#22D3EE"/>
+<stop offset="0.75" stop-color="#4F7FFF"/>
+<stop offset="1" stop-color="#6366F1"/>
+</radialGradient>
+</defs>
+</svg>

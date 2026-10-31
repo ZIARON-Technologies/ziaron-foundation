@@ -1,0 +1,33 @@
+<svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="260" height="260" fill="#071426"/>
+<path d="M64.1241 64.124H195.876L64.1241 195.876H195.876" stroke="url(#paint0_linear_303_532)" stroke-width="17.3159" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64.1242" cy="64.1241" r="16.5631" fill="#8B5CF6"/>
+<circle cx="64.1242" cy="64.1238" r="8.28153" fill="#071426"/>
+<circle cx="64.1242" cy="64.1244" r="3.31261" fill="#8B5CF6"/>
+<circle cx="195.876" cy="64.1241" r="16.5631" fill="#6366F1"/>
+<circle cx="195.876" cy="64.1238" r="8.28153" fill="#071426"/>
+<circle cx="195.876" cy="64.1244" r="3.31261" fill="#6366F1"/>
+<circle cx="64.1242" cy="195.876" r="16.5631" fill="#4F7FFF"/>
+<circle cx="64.1242" cy="195.876" r="8.28153" fill="#071426"/>
+<circle cx="64.1242" cy="195.876" r="3.31261" fill="#4F7FFF"/>
+<circle cx="195.876" cy="195.876" r="16.5631" fill="#06B6D4"/>
+<circle cx="195.876" cy="195.876" r="8.28153" fill="#071426"/>
+<circle cx="195.876" cy="195.876" r="3.31261" fill="#06B6D4"/>
+<circle cx="130" cy="130" r="15.0573" fill="#071426" stroke="#6366F1" stroke-width="1.50573"/>
+<circle cx="130" cy="130" r="9.78727" fill="url(#paint1_radial_303_532)"/>
+<circle cx="130" cy="130" r="1.88217" fill="#F8FAFC"/>
+<defs>
+<linearGradient id="paint0_linear_303_532" x1="83.4117" y1="83.4116" x2="176.588" y2="176.588" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8B5CF6"/>
+<stop offset="0.35" stop-color="#6366F1"/>
+<stop offset="0.65" stop-color="#4F7FFF"/>
+<stop offset="1" stop-color="#06B6D4"/>
+</linearGradient>
+<radialGradient id="paint1_radial_303_532" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(130 130) scale(9.78727)">
+<stop stop-color="white"/>
+<stop offset="0.35" stop-color="#22D3EE"/>
+<stop offset="0.75" stop-color="#4F7FFF"/>
+<stop offset="1" stop-color="#6366F1"/>
+</radialGradient>
+</defs>
+</svg>
