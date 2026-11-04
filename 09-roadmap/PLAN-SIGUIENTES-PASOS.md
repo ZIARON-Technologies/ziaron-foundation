@@ -164,6 +164,10 @@ negocio.
 | Cuándo | Foco |
 |---|---|
 | Próxima sesión | A1 (EmailJS) + A2 (publicar landing) + decidir nombre del producto |
-| Semanas 1–3 | B (entrevistas y lista de espera) + A3 (correo, WhatsApp, redes) + C1 (PRD y modelo de datos) |
-| Semanas 4–10 | C2–C3 (MVP: core, carta, pedidos, cocina, caja) en paralelo con D (motor de facturación) |
-| Semanas 10–14 | C4 (pilotos) + integración de facturación |
+| Semanas 1–3 | B (validación: negocios que facturan + restaurantes) + A3 (correo, WhatsApp, redes) + D (PRD y modelo de datos de facturación) |
+| Semanas 4–10 | **D: MVP de facturación electrónica (primer producto)** + C1 (PRD de Restaurant OS) |
+| Semanas 10–14 | Pilotos de facturación + C2–C3 (MVP de Restaurant OS sobre la API de facturación) |
+
+> **Decisión 2026-11-03:** la facturación electrónica (sección D) es el
+> primer producto. Restaurant OS (sección C) viene después y consume sus
+> endpoints para ventas, comprobantes y notas de crédito/débito.

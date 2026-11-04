@@ -67,4 +67,4 @@ Sistema operativo para restaurantes, cafeterías, pollerías, pizzerías, chifas
 
 ## Estado
 
-MVP de Restaurant OS forma parte de la Fase 1 del roadmap (ver [09-roadmap](../09-roadmap/README.md)). Funcionalidades listadas arriba, pero sin PRD, wireframes ni modelo de datos aún.
+MVP de Restaurant OS forma parte de la Fase 2 del roadmap, después de la facturación electrónica (primer producto), cuya API usará para emitir comprobantes (ver [09-roadmap](../09-roadmap/README.md)). Funcionalidades listadas arriba, pero sin PRD, wireframes ni modelo de datos aún.

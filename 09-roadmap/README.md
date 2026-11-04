@@ -8,13 +8,17 @@ Esta sección contiene la planificación evolutiva de ZIARON Technologies y sus 
 
 - Branding
 - Fundación de ZIARON
-- Restaurant OS MVP
+- Facturación electrónica MVP (primer producto)
 
 ## Fase 2
 
-- Facturación
+- Restaurant OS (emite sus comprobantes vía la API de facturación)
 - Inventario
 - Delivery
+
+> Decisión 2026-11-03: la facturación electrónica es el **primer producto**.
+> Restaurant OS y cualquier otro producto consumen sus endpoints para ventas,
+> boletas, facturas y notas de crédito/débito.
 
 ## Fase 3
 

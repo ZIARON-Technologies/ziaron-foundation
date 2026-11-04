@@ -17,6 +17,6 @@ Esta sección documenta el ecosistema de productos de ZIARON Technologies, inclu
 
 ## Estado
 
-Restaurant OS es el primer producto en desarrollo (Fase 1 del roadmap). El resto de plataformas (Billing, Identity, AI, Cloud, Developer) están definidas conceptualmente como parte del ecosistema, pero sin alcance ni especificación aún.
+La **facturación electrónica (Billing Platform)** es el primer producto en desarrollo (Fase 1 del roadmap, decisión 2026-11-03); Restaurant OS es el segundo (Fase 2) y emitirá sus comprobantes a través de su API. El resto de plataformas (Billing, Identity, AI, Cloud, Developer) están definidas conceptualmente como parte del ecosistema, pero sin alcance ni especificación aún.
 
 Pendiente: PRD y especificación individual de cada producto más allá de Restaurant OS.
