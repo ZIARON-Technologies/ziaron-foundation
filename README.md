@@ -33,4 +33,4 @@ Documento base dinámico. Este repositorio evolucionará a medida que ZIARON Tec
 
 Basado en ZIARON Foundation v0.3 (documento fundacional).
 
-Secciones con contenido sustancial: Empresa, Branding, Productos, Restaurant OS, Arquitectura, Ingeniería, Infraestructura, Hoja de ruta y Decisiones. El resto (Negocio, Base de datos, API, Identidad, Facturación, Seguridad, DevOps, Sistema de diseño, IA) tiene contexto enlazado pero está pendiente de definición propia — el documento fuente aún no cubre esos temas en detalle.
+Secciones con contenido sustancial: Empresa, Branding, Productos, Restaurant OS, Arquitectura, Ingeniería, Infraestructura, Hoja de ruta, **Facturación** (ver [plan](13-billing/PLAN-FACTURACION.md)) y Decisiones. El resto (Negocio, Base de datos, API, Identidad, Seguridad, DevOps, Sistema de diseño, IA) tiene contexto enlazado pero está pendiente de definición propia — el documento fuente aún no cubre esos temas en detalle.

@@ -134,7 +134,9 @@ Formspree solo personaliza plantillas en el plan Business (~US$ 60–90/mes).
 ## D. Facturación electrónica (Billing Platform / InvoiceSystemPE)
 
 Producto separado, reutilizable por el producto gastronómico y por cualquier
-negocio.
+negocio. **Plan detallado y cronograma:**
+[13-billing/PLAN-FACTURACION.md](../13-billing/PLAN-FACTURACION.md) — el
+checklist de ese documento reemplaza al de esta sección.
 - [ ] Conectar repos `InvoiceSystemPE-API` e `InvoiceSystemPE-UI` (hoy no
       visibles para Claude en GitHub: revisar permisos de la app).
 - [ ] Motor: generación de XML UBL 2.1, firma digital, envío a SUNAT/OSE,
