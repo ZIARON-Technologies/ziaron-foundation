@@ -25,7 +25,12 @@ la marca ZIARON ("<Nombre> by ZIARON").
 | **Fogón** | El corazón de la cocina | Cálido, corto, distintivo | Menos obvio para cafeterías/juguerías |
 | **Mesa** | Del salón a la mesa | Simple, internacional | Muy genérico, difícil de registrar |
 
-Recomendación: **ZIARON Gastro** como nombre comercial (o "Sazón by ZIARON"
+> **Criterio (2026-11-10):** los productos NO llevan el nombre de la
+> empresa (podría cambiar si no se registra como ZIARON). Por eso las
+> opciones con "ZIARON" quedan descartadas; la empresa firma como autora
+> ("by …"), no en el nombre.
+
+~~Recomendación: **ZIARON Gastro** como nombre comercial~~ (descartada por el criterio anterior). Recomendación anterior: **ZIARON Gastro** como nombre comercial (o "Sazón by ZIARON"
 si se busca más calidez), y `gastro` como nombre técnico de repos/subdominios
 (`gastro.ziaron.com`, repo `ziaron-gastro`). Antes de decidir: buscar en
 INDECOPI (marcas, clase 9 y 42), dominio `.com`/`.pe` y redes.

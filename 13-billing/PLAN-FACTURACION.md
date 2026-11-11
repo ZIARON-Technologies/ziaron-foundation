@@ -411,3 +411,4 @@ Cada ambiente con su propia base de datos, almacenamiento y Key Vault. **Nunca**
 | 2026-11-10 | Demo sin registro (beta) + prueba gratis + planes; la API cuesta más. Precios y cobro automático en 2027. |
 | 2026-11-10 | Infraestructura en **Azure** (no servidor propio): ambientes local, staging y producción. |
 | 2026-11-10 | Meta **flexible**: ideal fin de año, aceptable enero–febrero 2027. |
+| 2026-11-10 | **Nombres**: los productos NO llevan el nombre de la empresa (puede cambiar si no se registra/constituye como ZIARON). Repos `InvoiceSystemPE-API` / `InvoiceSystemPE-UI` (PE = Perú, la facturación SUNAT es solo para Perú); namespaces `InvoiceSystemPE.*`. La autoría de la empresa va como "firma" (metadatos del ensamblado, pie del panel, documentación), no en el nombre. Nombre comercial: a definir más adelante. |
