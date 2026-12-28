@@ -47,6 +47,12 @@ Aplica a todos los productos y a cualquier persona o agente que trabaje en ellos
   producción.
 - Textos y comentarios en español; evitar la palabra "todo" en comentarios (SonarLint la marca como `TODO`).
 
+**Nombres**
+- Carpetas y repositorios en inglés (`HardwareStoreSystem-API`, `03-products/hardware-store-system`); contenido,
+  documentación y textos de la interfaz en español.
+- Cada producto tiene un código interno de 3 letras (`isp`, `hss`, `ros`…) para Azure, presupuestos y etiquetas; ver
+  [identidad de cada producto](../03-products/README.md#identidad-de-cada-producto).
+
 **Angular**
 - Standalone, `OnPush`, `inject()`, signals; ESLint sin errores; diseño por tokens (sin colores fijos).
 - Comandos sin `npx`: `ng serve`, `ng build`, `ng test`, `npm install`.

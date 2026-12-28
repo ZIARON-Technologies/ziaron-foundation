@@ -25,14 +25,13 @@ Esta sección contiene las decisiones de arquitectura técnica de ZIARON, incluy
 
 ## Persistencia
 
-- SQL Server
-- EF Core
-- Redis
-- Blob Storage
+- SQL Server y EF Core (en uso)
+- Blob Storage (en uso al desplegar en Azure)
+- Redis (previsto para caché; aún sin uso)
 
 ## Realtime
 
-- SignalR
+- SignalR (previsto, por ejemplo para el punto de venta o la cocina; aún sin uso)
 
 ## Datos y almacenamiento: criterios compartidos
 
@@ -48,11 +47,8 @@ El subdominio `api.ziaron.com` se contempla para una API pública futura; su uso
 
 ## Infraestructura
 
-- Docker (solo para construir imágenes en GitHub Actions)
-- GitHub
-- GitHub Actions
-- Azure Container Apps (decidido el 27/12/2026; ver [plan de despliegue](../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md))
-- Microsoft 365 (activo para el correo y la colaboración de ZIARON)
+Ver [08-infrastructure](../08-infrastructure/README.md) y el [plan de despliegue](../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md)
+(Azure Container Apps, dev/test/prod, East US 2).
 
 ---
 

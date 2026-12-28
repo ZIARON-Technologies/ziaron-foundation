@@ -4,23 +4,25 @@ Esta sección contiene la planificación evolutiva de ZIARON Technologies y sus 
 
 ---
 
-## 1. Facturación electrónica — primer producto
+## 0. Empresa
 
-- Branding
-- Fundación de ZIARON
-- Facturación electrónica MVP (primer producto)
+- Branding, fundación de ZIARON, landing y cuentas corporativas (Microsoft 365, Azure, GitHub).
 
-## 2. Hardware Store System — segundo producto
+## 1. InvoiceSystemPE — primer producto (`isp`)
+
+- Facturación electrónica MVP: funcionalidad completa en código; sigue el despliegue en Azure y los pilotos.
+
+> Decisión 2026-11-03: la facturación electrónica es el **primer producto**.
+> Hardware Store System, Restaurant OS y cualquier otro producto consumen sus endpoints para ventas,
+> boletas, facturas y notas de crédito/débito.
+
+## 2. Hardware Store System — segundo producto (`hss`)
 
 - Planificación del sistema para ferreterías: catálogo, ventas, cotizaciones, compras, inventario y caja, entre otros flujos por priorizar.
 - La facturación se integrará mediante la API de InvoiceSystemPE. Su alcance y etapas aún están por definir con el cliente.
 - La planificación puede avanzar en paralelo con el despliegue de InvoiceSystemPE; no implica que el producto ya esté construido o disponible.
 
-> Decisión 2026-11-03: la facturación electrónica es el **primer producto**.
-> Restaurant OS y cualquier otro producto consumen sus endpoints para ventas,
-> boletas, facturas y notas de crédito/débito.
-
-## 3. Restaurant OS — tercer producto
+## 3. Restaurant OS — tercer producto (`ros`)
 
 - Producto gastronómico planificado después de ferreterías, con funcionalidades como pedidos, cocina y caja por definir y validar.
 - También se prevé integrar la facturación mediante InvoiceSystemPE. El nombre comercial sigue pendiente.

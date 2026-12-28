@@ -182,7 +182,7 @@ Criterios:
   por esta. `app.ziaron.com` y `auth.ziaron.com` se reservan para un futuro portal y una cuenta ZIARON única entre
   productos (no se necesitan ahora).
 
-**[Decidir] Dónde vive el DNS:**
+**Dónde vive el DNS (decidido el 27/12/2026: opción A):**
 
 - **Opción A (recomendada para empezar):** se queda en Vercel. Solo se agregan registros CNAME/TXT para Azure. Cero
   riesgo para la landing.
@@ -200,23 +200,23 @@ Criterios:
 |---|---|
 | Tenant (Microsoft Entra ID) | Uno solo para ZIARON, con `ziaron.com` como dominio verificado (usuarios `nombre@ziaron.com`) |
 | Administración | Tu usuario administrador con MFA obligatorio + una **cuenta de emergencia** (*break-glass*) guardada fuera de línea. No usar cuentas personales |
-| Suscripción `ziaron-noprod` | dev y test de todos los productos (aprovecha las ofertas gratuitas de SQL y Container Apps) |
-| Suscripción `ziaron-prod` | Solo producción. Permisos más estrictos y presupuesto propio |
-| Grupos de administración | No hacen falta todavía; cuando haya más personas o productos se agrupan las dos suscripciones bajo `ziaron` |
+| Suscripción | **Una sola por ahora** (decisión del 27/12/2026): dev, test y prod de todos los productos, separados por grupos de recursos. Cuando haya equipo o clientes que lo justifiquen, producción pasa a su propia suscripción (`ziaron-prod`) moviendo sus grupos de recursos |
+| Presupuestos | Uno general de la suscripción (`presupuesto-zrn-general`) y uno por producto (`presupuesto-zrn-<código>`, por ejemplo `presupuesto-zrn-isp`), con alertas al 50 %, 80 % y 100 % |
+| Grupos de administración | No hacen falta todavía |
 
 ### Grupos de recursos
 
 ```
-ziaron-noprod
-├── rg-zrn-plataforma-dev     (Container Apps env, Log Analytics de dev)
-├── rg-zrn-plataforma-test    (Container Apps env, Log Analytics de test)
-├── rg-zrn-compartido         (Container Registry, ACS de prueba)
-├── rg-zrn-fe-dev             (facturación: SQL, Key Vault, Storage, apps)
-└── rg-zrn-fe-test
-ziaron-prod
+ziaron (una suscripción)
+├── rg-zrn-compartido         (Container Registry y lo que usan todos los ambientes)
+├── rg-zrn-correo             (Azure Communication Services: notificaciones.ziaron.com)
+├── rg-zrn-plataforma-dev     (Container Apps environment y Log Analytics de dev)
+├── rg-zrn-plataforma-test
 ├── rg-zrn-plataforma-prod
-├── rg-zrn-correo-prod        (ACS + dominio notificaciones.ziaron.com)
-└── rg-zrn-fe-prod
+├── rg-zrn-isp-dev            (InvoiceSystemPE: SQL, Key Vault, Storage, apps)
+├── rg-zrn-isp-test
+├── rg-zrn-isp-prod
+└── rg-zrn-hss-…              (Hardware Store System, cuando exista)
 ```
 
 ### Convención de nombres
@@ -226,21 +226,25 @@ guiones o tienen límite de longitud, por eso el código de empresa (`zrn`) y de
 
 | Recurso | Ejemplo (facturación, prod) |
 |---|---|
-| Grupo de recursos | `rg-zrn-fe-prod` |
+| Grupo de recursos | `rg-zrn-isp-prod` |
 | Container Apps environment | `cae-zrn-prod` (compartido por los productos del ambiente) |
-| Container App | `ca-zrn-fe-api-prod`, `ca-zrn-fe-worker-prod`, `ca-zrn-fe-ui-prod` |
-| Job de migraciones | `caj-zrn-fe-migrar-prod` |
-| SQL server / base | `sql-zrn-prod` / `sqldb-zrn-fe-prod` |
-| Key Vault (máx. 24) | `kv-zrn-fe-prod` |
-| Storage (sin guiones, máx. 24) | `stzrnfeprod` |
-| Application Insights | `appi-zrn-fe-prod` |
+| Container App | `ca-zrn-isp-api-prod`, `ca-zrn-isp-worker-prod`, `ca-zrn-isp-ui-prod` |
+| Job de migraciones | `caj-zrn-isp-migrar-prod` |
+| SQL server / base | `sql-zrn-prod` / `sqldb-zrn-isp-prod` |
+| Key Vault (máx. 24) | `kv-zrn-isp-prod` |
+| Storage (sin guiones, máx. 24) | `stzrnispprod` |
+| Application Insights | `appi-zrn-isp-prod` |
 | Log Analytics | `log-zrn-prod` |
 | Container Registry (sin guiones) | `crzrn` |
-| Identidad administrada | `id-zrn-fe-prod` |
+| Identidad administrada | `id-zrn-isp-prod` |
 
-Códigos de producto: `fe` (facturación electrónica), `fer` (ferretería), `res` (restaurantes). **[Decidir]**
+**Códigos de producto** (decisión del 27/12/2026): las **iniciales en inglés del nombre del producto**, 3 letras en
+minúsculas; únicos y permanentes aunque cambie el nombre comercial. Lista completa en
+[03-products](../03-products/README.md#identidad-de-cada-producto): `isp` (InvoiceSystemPE), `hss` (Hardware Store
+System), `ros` (Restaurant OS), `idp` (Identity Platform) y `aip` (AI Platform). Lo compartido por toda la empresa
+usa solo `zrn`.
 
-**Etiquetas obligatorias** en todo recurso: `empresa=ziaron`, `producto=fe`, `ambiente=prod`,
+**Etiquetas obligatorias** en todo recurso: `empresa=ziaron`, `producto=isp`, `ambiente=prod`,
 `responsable=<tu correo>`, `costo=<producto>`. Con ellas se ve cuánto cuesta cada producto.
 
 **[Decidir] Región.** Lo más cercano a Lima es **Chile Central** (Santiago), disponible de forma general desde
@@ -283,7 +287,7 @@ producción sin pruebas.
    bicep/
      plataforma/      (Container Apps env, Log Analytics, ACR, ACS)
      producto/        (módulo reutilizable: SQL db, Key Vault, Storage, identidad, apps, job)
-     parametros/      (fe.dev.bicepparam, fe.test.bicepparam, fe.prod.bicepparam, …)
+     parametros/      (isp.dev.bicepparam, isp.test.bicepparam, isp.prod.bicepparam, …)
    .github/workflows/  (flujos reutilizables de despliegue para cualquier producto)
    docs/               (runbooks: restaurar backup, rotar secretos, revertir versión)
    ```
@@ -323,7 +327,7 @@ Los cambios de la tabla de la sección 3, en una rama `feature/*` desde `develop
 
 Con el módulo `bicep/producto` y los parámetros de cada ambiente:
 
-1. [ ] Base `sqldb-zrn-fe-<amb>` (oferta gratuita en dev/test). Administrador de SQL = grupo de Entra ID; sin usuarios
+1. [ ] Base `sqldb-zrn-isp-<amb>` (oferta gratuita en dev/test). Administrador de SQL = grupo de Entra ID; sin usuarios
        con contraseña. Las identidades de `api`, `worker` y del job obtienen solo los permisos que usan.
 2. [ ] Key Vault con RBAC, *soft delete* y **protección contra purga** (en prod). Secretos: `Jwt:Clave`, claves de
        pago, token de consulta RUC/DNI, cadena de conexión de ACS (o, mejor, identidad administrada también para ACS).
@@ -393,8 +397,8 @@ Checklist (todo debe estar en "sí" antes de abrir a clientes):
 
 ## 7. Agregar un producto nuevo (ej. ferretería)
 
-1. Elegir código (`fer`) y subdominio (`ferreteria`).
-2. Crear `fer.dev/test/prod.bicepparam` y desplegar el módulo `producto` (usa los mismos Container Apps environments,
+1. Código (`hss`, ya asignado) y subdominio (`ferreteria`).
+2. Crear `hss.dev/test/prod.bicepparam` y desplegar el módulo `producto` (usa los mismos Container Apps environments,
    registro, correo y monitoreo).
 3. En los repos del producto: Dockerfiles y el flujo reutilizable de `ziaron-infrastructure`.
 4. Registros DNS del subdominio nuevo.

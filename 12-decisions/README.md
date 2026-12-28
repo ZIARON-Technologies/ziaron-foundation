@@ -13,12 +13,12 @@ Las entradas 1–9 conservan el contexto fundacional histórico. En particular, 
 | 1 | Nombre comercial: ZIARON | Razón social propuesta: ZIARON Technologies S.A.C. |
 | 2 | Dominio principal ziaron.com registrado en Vercel | Se administra solo como registrador/DNS |
 | 3 | ZIARON no es consultora tradicional ni fábrica de software | Enfoque en productos propios |
-| 4 | Primer producto: Restaurant OS | Define el MVP de la Fase 1 del roadmap |
+| 4 | ~~Primer producto: Restaurant OS~~ **Reemplazada:** el primer producto es InvoiceSystemPE (2026-11-03) y el segundo Hardware Store System (#16) | Histórica |
 | 5 | Frontend: Angular + PWA + Design System | Ver [06-architecture](../06-architecture/README.md) |
-| 6 | Backend: .NET 10, ASP.NET Core, arquitectura N Capas, Monolito Modular | Ver [06-architecture](../06-architecture/README.md) |
-| 7 | Persistencia: SQL Server + EF Core + Redis + Blob Storage | Ver [06-architecture](../06-architecture/README.md) |
-| 8 | Realtime: SignalR | Ver [06-architecture](../06-architecture/README.md) |
-| 9 | Infraestructura base: Docker, GitHub, GitHub Actions; Azure y Microsoft 365 marcados como futuros | Ver [08-infrastructure](../08-infrastructure/README.md) |
+| 6 | Backend: .NET (hoy **.NET 11**, actualizada), ASP.NET Core, arquitectura en capas, Monolito Modular | Ver [06-architecture](../06-architecture/README.md) |
+| 7 | Persistencia: SQL Server + EF Core + Blob Storage; Redis **previsto**, aún sin uso | Ver [06-architecture](../06-architecture/README.md) |
+| 8 | Realtime: SignalR (**previsto**, aún sin uso) | Ver [06-architecture](../06-architecture/README.md) |
+| 9 | Infraestructura base: Docker, GitHub, GitHub Actions. **Actualizada por #10 y #11:** Microsoft 365 y Azure ya están en uso | Ver [08-infrastructure](../08-infrastructure/README.md) |
 | 10 | Microsoft 365 Empresa Básico con Teams para el correo y la colaboración de ZIARON (`@ziaron.com`), con MFA, cuenta de emergencia y SPF/DKIM/DMARC | 27/12/2026 |
 | 11 | La aplicación de facturación (API, Worker y frontend) se publica en Azure Container Apps; Vercel queda solo para la landing | 27/12/2026. Ver [plan de despliegue](../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md) |
 | 12 | Tres ambientes en la nube: dev (desde `develop`), test (desde `main`) y prod (con aprobación) | 27/12/2026 |
@@ -27,6 +27,8 @@ Las entradas 1–9 conservan el contexto fundacional histórico. En particular, 
 | 15 | El DNS de `ziaron.com` se queda en Vercel | 27/12/2026 |
 | 16 | El **sistema para ferreterías** es el segundo producto, antes que Restaurant OS (sale más rápido apoyándose en la facturación ya construida) | 27/12/2026. Ver [03-products/hardware-store-system](../03-products/hardware-store-system/README.md) |
 | 17 | Los productos facturan a través de la API pública de InvoiceSystemPE, no con su propia implementación | 27/12/2026 |
+| 18 | Código interno de cada producto: iniciales en inglés de su nombre, 3 letras en minúsculas, únicos y permanentes (`isp`, `hss`, `ros`, `idp`, `aip`; lo compartido usa `zrn`). Los subdominios públicos van en español | 27/12/2026. Ver [identidad de cada producto](../03-products/README.md#identidad-de-cada-producto) |
+| 19 | Carpetas y repositorios con nombre en inglés; contenido, documentación y textos de la interfaz en español | 27/12/2026 |
 
 ---
 
