@@ -52,31 +52,17 @@ Ser la empresa peruana de referencia en plataformas inteligentes para negocios, 
 
 ## Ecosistema de productos
 
-- Restaurant OS
-- Billing Platform
-- Identity Platform
-- AI Platform
-- Cloud Platform
-- Developer Platform
+Consulta el [portafolio de productos](../03-products/README.md), que reúne los productos para clientes y las iniciativas propias de uso interno, junto con su estado.
 
-## Repositorios previstos
+## Repositorios
 
-- ziaron-foundation
-- restaurant-os
-- billing-platform
-- identity-platform
-- shared-dotnet
-- shared-angular
+- Existentes según el estado documentado: `ziaron-foundation`, `ziaron-website`, `InvoiceSystemPE-API` e `InvoiceSystemPE-UI`.
+- Propuestos para ferreterías: `HardwareStoreSystem-API` y `HardwareStoreSystem-UI`.
+- Otras posibilidades aún por definir: repositorios para Restaurant OS, Identity Platform, `shared-dotnet` y `shared-angular`.
 
-## Subdominios previstos
+## Dominios y servicios
 
-- app.ziaron.com
-- api.ziaron.com
-- auth.ziaron.com
-- billing.ziaron.com
-- docs.ziaron.com
-- status.ziaron.com
-- ai.ziaron.com
+El dominio principal es `ziaron.com`. La relación de subdominios, sus usos y decisiones de despliegue se mantiene en el [plan de infraestructura](../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md). El correo corporativo y la organización de GitHub están activos según el [estado de InvoiceSystemPE](../03-products/invoice-system/ESTADO-INVOICESYSTEM.md).
 
 ---
 
@@ -84,7 +70,7 @@ Ser la empresa peruana de referencia en plataformas inteligentes para negocios, 
 
 - [ ] Registrar marca en INDECOPI.
 - [ ] Constituir formalmente ZIARON Technologies S.A.C.
-- [ ] Crear GitHub Organization.
+- [x] Crear GitHub Organization (`ZIARON-Technologies`).
 - [ ] Reservar redes sociales.
 
 ---

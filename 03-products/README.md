@@ -1,28 +1,15 @@
-# Productos
+# Productos de ZIARON
 
-Esta sección documenta el ecosistema de productos de ZIARON Technologies, incluyendo plataformas SaaS, soluciones de inteligencia artificial, automatización, infraestructura cloud y herramientas para desarrolladores.
+El portafolio reúne productos para clientes e iniciativas propias de uso interno. Cada carpeta contiene su contexto y planificación; los repositorios de código mantienen la documentación técnica detallada.
 
----
+| Producto | Propósito y estado |
+|---|---|
+| [InvoiceSystemPE](invoice-system/README.md) | Facturación electrónica para Perú. Primer producto; funcionalidad avanzada y despliegue en preparación. |
+| [Hardware Store System](hardware-store-system/README.md) | Gestión de ferreterías. Segundo producto; visión inicial y planificación pendientes. |
+| [Restaurant OS](restaurant-os/README.md) | Gestión de negocios gastronómicos. Planificado después de ferreterías. |
+| [Identity Platform](identity-platform/README.md) | Iniciativa propia para identidad y acceso internos; alcance pendiente. |
+| [AI Platform](ai-platform/README.md) | Iniciativa propia de inteligencia artificial para ZIARON; alcance pendiente. |
 
-## Ecosistema de productos
+Cloud Platform y Developer Platform son ideas del ecosistema aún sin alcance individual definido. El posible software interno de asistencia, planilla y recursos humanos también está pendiente de definición; no se ha decidido su nombre ni si será uno o varios productos.
 
-- **Billing Platform (InvoiceSystemPE)** — Facturación electrónica SUNAT, panel web + API pública. Primer producto. Ver [13-billing](../13-billing/README.md) y su [estado](../13-billing/ESTADO-INVOICESYSTEM.md).
-- **Sistema para ferreterías** — Punto de venta, cotizaciones, inventario y kardex, facturando con la API de InvoiceSystemPE. Segundo producto (idea). Ver [19-ferreteria](../19-ferreteria/README.md).
-- **Restaurant OS** — Sistema operativo para restaurantes y negocios gastronómicos. Tercero. Ver [04-restaurant-os](../04-restaurant-os/README.md).
-- **Identity Platform** — Plataforma de identidad y autenticación.
-- **AI Platform** — Plataforma de inteligencia artificial.
-- **Cloud Platform** — Infraestructura cloud propia.
-- **Developer Platform** — Herramientas y plataforma para desarrolladores.
-
----
-
-## Estado
-
-- **Facturación electrónica (InvoiceSystemPE):** primer producto (decisión 2026-11-03). Funcionalidad del MVP completa en
-  código al 27/12/2026; en preparación para Azure y pilotos.
-- **Sistema para ferreterías:** segundo producto (decisión 2026-12-27), antes que Restaurant OS porque puede salir
-  más rápido apoyándose en la facturación ya hecha. Por planificar.
-- **Restaurant OS:** pasa a tercer lugar. Emitirá sus comprobantes con la misma API.
-- Identity, AI, Cloud y Developer: definidas conceptualmente, sin alcance aún.
-
-Pendiente: PRD del sistema para ferreterías.
+Los productos deben acompañar el crecimiento de sus usuarios, con una primera versión proporcionada a las necesidades reales. Consulta la [hoja de ruta](../05-roadmap/README.md) para el orden general.

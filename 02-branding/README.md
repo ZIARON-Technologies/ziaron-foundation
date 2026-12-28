@@ -1,5 +1,7 @@
 # Branding
 
+Los recursos visuales existentes se encuentran en [assets](assets/): logotipos, isotipo, favicons, iconos, avatares y Open Graph. Su uso y aprobación definitiva aún requieren documentarse.
+
 Esta sección contiene la identidad de marca de ZIARON, incluyendo tono de voz, personalidad, colores, tipografías, lineamientos visuales, narrativa de marca y propuestas de logo.
 
 ---
@@ -32,7 +34,7 @@ Definida en el documento fundacional (pendiente de valores hexadecimales exactos
 
 - [ ] Definir valores hexadecimales/RGB exactos de la paleta.
 - [ ] Definir jerarquía de uso tipográfico (encabezados, cuerpo, código).
-- [ ] Crear logo (isotipo, logotipo, versiones monocromáticas).
+- [ ] Revisar y aprobar los logos e isotipo existentes; definir y completar versiones monocromáticas y sus usos.
 - [ ] Definir tono de voz y personalidad de marca.
 - [ ] Elaborar manual de marca completo.
 - [ ] Reservar handles de redes sociales.
@@ -41,4 +43,4 @@ Definida en el documento fundacional (pendiente de valores hexadecimales exactos
 
 ## Estado
 
-Documento vivo. Contiene únicamente las decisiones ya tomadas (colores base y tipografías); el resto del sistema de marca está pendiente de definición.
+Documento vivo. Existen recursos gráficos en SVG; quedan pendientes su aprobación, las reglas de uso y la definición formal del sistema de marca.
