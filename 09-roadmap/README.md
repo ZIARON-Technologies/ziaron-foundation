@@ -12,8 +12,9 @@ Esta sección contiene la planificación evolutiva de ZIARON Technologies y sus 
 
 ## Fase 2
 
+- **Sistema para ferreterías** (punto de venta, cotizaciones, inventario y kardex; factura con la API de
+  facturación). Decisión 2026-12-27: va antes que Restaurant OS.
 - Restaurant OS (emite sus comprobantes vía la API de facturación)
-- Inventario
 - Delivery
 
 > Decisión 2026-11-03: la facturación electrónica es el **primer producto**.
@@ -34,4 +35,6 @@ Ver [PLAN-SIGUIENTES-PASOS.md](PLAN-SIGUIENTES-PASOS.md): landing, validación d
 
 ## Estado
 
-Roadmap definido a nivel de fases y grandes hitos, sin fechas ni estimaciones aún. La Fase 1 (branding, fundación de la empresa y MVP de Restaurant OS) es el foco actual.
+Al 27/12/2026: Fase 1 en su tramo final. La facturación electrónica tiene su funcionalidad completa y se prepara su
+despliegue en Azure ([estado](../13-billing/ESTADO-INVOICESYSTEM.md)); en paralelo empieza la planificación del
+sistema para ferreterías ([19-ferreteria](../19-ferreteria/README.md)). Sin fechas comprometidas.

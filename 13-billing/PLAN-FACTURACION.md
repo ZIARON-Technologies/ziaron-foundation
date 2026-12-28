@@ -2,7 +2,7 @@
 
 > Primer producto de ZIARON Technologies (Billing Platform).
 > Repos: `InvoiceSystemPE-API` (backend .NET) e `InvoiceSystemPE-UI` (frontend Angular).
-> Creado: 10 de noviembre de 2026 · Actualizado: 10 de noviembre de 2026.
+> Creado: 10 de noviembre de 2026 · Actualizado: 13 de noviembre de 2026 (Etapa 2 cerrada; etapas 3–7 reorganizadas según lo ya hecho).
 > **Meta flexible:** MVP funcionando en el **ambiente de pruebas (beta) de SUNAT** idealmente a fin de año; si hace falta, enero–febrero de 2027. Sin apuros: primero que quede bien hecho.
 >
 > Cómo usar este archivo: marcar `[x]` cada tarea terminada y anotar decisiones en la bitácora (sección 12).
@@ -291,73 +291,77 @@ Cada ambiente con su propia base de datos, almacenamiento y Key Vault. **Nunca**
 - Demo sin registro y estados de suscripción (prueba/activa/vencida) con activación manual.
 - Azure: staging y producción.
 
-### Etapa 0 — Fundamentos y preparación (ref. 10–16 nov)
-- [ ] Leer el glosario y los manuales oficiales de SUNAT (sección 11), al menos la guía del XML de factura y boleta.
-- [ ] Revisar un proyecto open source de referencia (ej. Greenter) para ver XMLs reales.
-- [ ] Credenciales del **ambiente beta** de SUNAT y **certificado de prueba**.
-- [ ] Dar acceso a los repos `InvoiceSystemPE-API` e `InvoiceSystemPE-UI`.
-- [ ] Solución .NET 10 con la estructura de la sección 7; proyecto Angular del panel.
-- [ ] **Modelo de datos** completo: cuenta, plan, suscripción, empresa, usuario, rol por empresa, serie, cliente, producto, comprobante, ítem, nota, resumen, baja, API key, auditoría.
-- [ ] Cargar los **catálogos SUNAT** necesarios.
-- [ ] `CLAUDE.md` en ambos repos.
-- [ ] Crear la suscripción de Azure con alertas de presupuesto.
-- **Entregable:** soluciones creadas, modelo aprobado, catálogos cargados.
+> **Actualización 27/12/2026:** las etapas 0 a 8 están cerradas en código (las 3 a 7 se integraron a `develop` por
+> PR; la 8 está en `feature/etapa-8`). Los checklists de abajo conservan el plan original como referencia histórica;
+> el estado vigente y lo que sigue están en [ESTADO-INVOICESYSTEM.md](ESTADO-INVOICESYSTEM.md), y lo pendiente en
+> `InvoiceSystemPE-API/docs/PENDIENTES.md`.
 
-### Etapa 1 — Dominio y XML de factura/boleta (ref. 17–23 nov)
-- [ ] Entidades de dominio y cálculo de totales: valor, IGV por tipo de afectación, descuentos, ICBPER, redondeos, monto en letras, PEN/USD.
-- [ ] **Pruebas unitarias** del cálculo (gravado, exonerado, inafecto, mixto, con descuentos).
-- [ ] XML UBL 2.1 de **factura** y **boleta**; validación contra los XSD de SUNAT.
-- [ ] Forma de pago contado / crédito con cuotas.
-- **Entregable:** XML de factura y boleta generados y validados localmente.
+**Avance real (13 nov 2026):** se adelantó buena parte de las etapas 4 y 5 (usuarios, empresas, permisos, clientes y
+el panel de emisión). Las etapas siguientes se reescribieron para **no repetir** lo hecho. El detalle técnico de cada
+etapa está en `InvoiceSystemPE-API/docs/ETAPA-N-CONTEXTO.md`; los pendientes y dudas, en `docs/PENDIENTES.md`.
 
-### Etapa 2 — Firma, envío a SUNAT y CDR (ref. 24–30 nov)
-- [ ] Firma XMLDSig con certificado `.pfx`; ZIP con el nombre correcto.
-- [ ] Cliente SOAP: `sendBill`, `sendSummary`, `getStatus` (beta, producción y OSE configurables).
-- [ ] Lectura del CDR y **traducción de errores** de SUNAT a mensajes claros en español.
-- [ ] Estados del comprobante y almacenamiento de XML/CDR.
-- [ ] Serie y correlativo sin saltos ni duplicados.
-- **Entregable:** 🎯 primera factura y primera boleta **aceptadas en beta**.
+### Etapa 0 — Fundamentos y preparación ✅ (cerrada el 11 nov)
+- [x] Glosario y documentación oficial de SUNAT (Excel de reglas de validación del 26.08.2026, XSD, catálogos).
+- [x] Repos `InvoiceSystemPE-API` e `InvoiceSystemPE-UI`; solución .NET 10 (Clean Architecture) y proyecto Angular.
+- [x] Modelo de datos completo (hoy 28 tablas) y catálogos SUNAT en tablas maestras, probados en SQL Server.
+- [x] `CLAUDE.md` en ambos repos.
+- [ ] Credenciales del ambiente beta: no hacen falta (beta usa `MODDATOS` y un certificado autofirmado).
+- [ ] Suscripción de Azure con alertas de presupuesto → pasa a la Etapa 6.
 
-### Etapa 3 — Notas, resumen diario, baja y robustez (ref. 1–7 dic)
-- [ ] Nota de crédito (catálogo 09) y nota de débito (catálogo 10).
-- [ ] Resumen diario de boletas y comunicación de baja (+ tickets).
-- [ ] `Worker`: cola, reintentos con espera creciente, consulta de tickets, resumen diario automático.
-- [ ] Idempotencia en la emisión; validaciones previas al envío.
+### Etapa 1 — Dominio y XML de factura/boleta ✅ (cerrada, en `develop`)
+- [x] Cálculo de totales (gravado, exonerado, inafecto, ICBPER, redondeos, monto en letras, PEN/USD) con pruebas.
+- [x] XML UBL 2.1 de factura y boleta validado contra los XSD; validador previo al envío.
+- [x] Forma de pago contado / crédito con cuotas.
+
+### Etapa 2 — Firma, envío a SUNAT y CDR ✅ (cerrada el 13 nov, PR a `develop`)
+- [x] Series y correlativo sin saltos ni duplicados (transacción con bloqueo).
+- [x] Firma XMLDSig, ZIP, cliente SOAP (`sendBill`; `sendSummary` y `getStatus` escritos para la Etapa 3).
+- [x] Lectura del CDR y traducción de los 2077 códigos de SUNAT a mensajes claros.
+- [x] Estados, almacenamiento de XML/CDR, reintentos con espera creciente en el Worker, idempotencia.
+- [x] Fecha de emisión hasta 3 días atrás; factura al crédito con cuotas; consulta de RUC/DNI al emitir.
+- [x] Panel: emitir (rápido y con teclado), lista con semáforo, detalle, reenviar, descargas, series.
+- [ ] 🎯 Primera factura y boleta **aceptadas en beta**: prueba en la PC de Wilmer (no bloquea la Etapa 3).
+
+### Etapa 3 — Notas, baja, resumen diario y PDF (siguiente, rama `feature/etapa-3`)
+Detalle: `InvoiceSystemPE-API/docs/ETAPA-3-CONTEXTO.md`.
+- [ ] Nota de crédito (catálogo 09) y nota de débito (catálogo 10), con las reglas que entran en 2027.
+- [ ] Comunicación de baja (facturas) y resumen diario (anulación de boletas), con tickets.
+- [ ] Worker: consulta de tickets; `getStatusCdr` para el código 1033.
 - [ ] PDF **A4 y ticket 80 mm** con QR, hash y logo.
-- **Entregable:** ciclo completo en beta: emitir, corregir, anular y resumir.
+- [ ] Panel: emitir nota y anular desde el detalle, listas de notas, "Resúmenes y bajas", descargar e imprimir PDF.
+- **Entregable:** ciclo completo en beta: emitir, corregir, anular y entregar el PDF.
 
-### Etapa 4 — Multiempresa, cuentas y API pública (ref. 8–14 dic)
-- [ ] Registro de cuenta, estados de suscripción (prueba/activa/vencida) y límites por plan.
-- [ ] Empresas: alta, certificado y usuario SOL cifrados en Key Vault, series, logo.
-- [ ] Usuarios con rol por empresa; invitaciones; JWT.
-- [ ] **API keys** de sandbox y producción; límites de uso; auditoría.
-- [ ] Endpoints REST: emitir, notas, anular, consultar estado, descargar XML/PDF/CDR, listar, exportar.
-- [ ] Clientes y productos + consulta RUC/DNI (proveedor externo).
-- [ ] OpenAPI con ejemplos, errores en español, **colección de Postman**.
-- **Entregable:** un sistema externo emite comprobantes solo con su API key.
+### Etapa 4 — Cuentas, credenciales de producción, productos y API pública (implementada en `feature/etapa-4`; validación integral diferida)
+Ya hecho (adelantado): registro e inicio de sesión (JWT + cookie de refresco, sesión única), empresas, perfiles con
+permisos, usuarios por empresa (contraseña temporal), clientes y consulta de RUC/DNI, OpenAPI/Swagger.
+- [x] Suscripciones (prueba / activa / vencida) y límites por plan (empresas, usuarios, comprobantes).
+- [x] Credenciales de producción: pantalla "Certificado digital" (subir `.pfx` y usuario SOL), guardado en Key Vault.
+- [x] Productos: mantenimiento y elegirlos al emitir.
+- [x] **API keys** de sandbox y producción; límites de uso; los mismos endpoints de emisión con API key.
+- [x] Ejemplos en OpenAPI y **colección de Postman**.
+- **Entregable:** implementado en código; falta prueba funcional integral con Key Vault y SUNAT beta, diferida por Wilmer.
 
-### Etapa 5 — Panel web (ref. 15–21 dic)
-- [ ] Login, registro, selector de empresa y **vista central multiempresa**.
-- [ ] **Configuración guiada** de la empresa (RUC autocompletado, logo, certificado, usuario SOL, series) con barra de avance.
-- [ ] **Emisión rápida** de factura/boleta (también en celular), clientes y productos frecuentes.
-- [ ] Listado con **semáforo de estado**, error explicado, descargas, compartir por WhatsApp/correo.
-- [ ] Notas de crédito/débito y anulación desde un comprobante.
-- [ ] Alertas en el panel; exportación a Excel; gestión de usuarios y API keys.
+### Etapa 5 — Panel completo
+Ya hecho (adelantado): login, registro, elegir empresa, emisión rápida, listado con semáforo, usuarios, perfiles,
+clientes, series, Mi perfil, selector de fechas y mensajes.
+- [ ] Panel principal con datos reales (hoy, datos de ejemplo) y vista central multiempresa.
+- [ ] **Configuración guiada** de la empresa (logo, certificado, usuario SOL, series) con barra de avance.
+- [ ] Compartir por WhatsApp y correo; alertas en el panel; exportar a Excel; reportes de ventas.
+- [ ] Gestión de API keys.
 - **Entregable:** un usuario sin conocimientos técnicos configura su empresa y emite una boleta.
 
-### Etapa 6 — Azure, demo, calidad y seguridad (ref. 22–28 dic)
-- [ ] Infraestructura de **staging** y **producción** en Azure (App Service, Azure SQL, Blob, Key Vault, Application Insights).
-- [ ] Despliegue automático con GitHub Actions.
+### Etapa 6 — Azure, correo, demo, calidad y seguridad
+- [ ] Suscripción de Azure con alertas; **staging** y **producción** (App Service, Azure SQL, Blob, Key Vault,
+  Application Insights); despliegue con GitHub Actions.
+- [ ] Servicio de correo: verificación de la cuenta, recuperar contraseña, envío del comprobante, alertas.
 - [ ] **Demo sin registro** en staging (empresa ficticia, reinicio periódico).
-- [ ] Envío del comprobante por correo; alertas por correo (rechazados, certificado por vencer).
-- [ ] Revisión de seguridad: aislamiento entre empresas, secretos, validación de entradas; copias de seguridad.
+- [ ] Revisión de seguridad (aislamiento entre empresas, secretos, entradas), copias de seguridad, IP real tras el proxy.
 - [ ] Pruebas de integración contra beta para todos los tipos de comprobante.
 - **Entregable:** plataforma en internet (staging) con demo pública emitiendo en beta.
 
-### Etapa 7 — Cierre del MVP (ref. 29 dic – enero)
-- [ ] Corrección de errores.
-- [ ] Guía rápida del panel y guía de integración de la API.
-- [ ] Actualizar la landing (`/productos/facturacion`): botón "Probar demo", planes, video de 60 s.
+### Etapa 7 — Cierre del MVP (enero)
+- [ ] Corrección de errores; guía rápida del panel y guía de integración de la API.
+- [ ] Landing (`/productos/facturacion`): botón "Probar demo", planes, video de 60 s.
 - [ ] Checklist de paso a producción (sección 10) y 2–3 clientes piloto (idealmente un contador).
 - **Entregable:** 🎯 **MVP completo**, listo para pilotos.
 
@@ -370,6 +374,7 @@ Cada ambiente con su propia base de datos, almacenamiento y Key Vault. **Nunca**
 - [ ] Definir precios (competencia + entrevistas) y **cobro automático** de suscripciones.
 - [ ] Guía de remisión electrónica (servicio REST de SUNAT con token).
 - [ ] Detracciones, retenciones, percepciones, anticipos, exportación.
+- [ ] Carga masiva de comprobantes desde Excel o desde una foto.
 - [ ] Funcionalidades 14–22 de la sección 5 (webhooks, descarga masiva, SIRE, recurrentes, cobranza, portal público, asistente IA, status page, referidos).
 - [ ] Integración con Restaurant OS.
 - [ ] Evaluar inscripción como **PSE** (con la empresa ya constituida).
@@ -412,3 +417,9 @@ Cada ambiente con su propia base de datos, almacenamiento y Key Vault. **Nunca**
 | 2026-11-10 | Infraestructura en **Azure** (no servidor propio): ambientes local, staging y producción. |
 | 2026-11-10 | Meta **flexible**: ideal fin de año, aceptable enero–febrero 2027. |
 | 2026-11-10 | **Nombres**: los productos NO llevan el nombre de la empresa (puede cambiar si no se registra/constituye como ZIARON). Repos `InvoiceSystemPE-API` / `InvoiceSystemPE-UI` (PE = Perú, la facturación SUNAT es solo para Perú); namespaces `InvoiceSystemPE.*`. La autoría de la empresa va como "firma" (metadatos del ensamblado, pie del panel, documentación), no en el nombre. Nombre comercial: a definir más adelante. |
+| 2026-11-12 | Boletas enviadas **una por una con `sendBill`**; el resumen diario se usa para anularlas. |
+| 2026-11-13 | **Sesión única** por usuario y una empresa por sesión (todas las pestañas); la API rechaza una llamada hecha con otra empresa (409). |
+| 2026-11-13 | En pantalla todo es electrónico: "Factura electrónica", "Boleta electrónica", "Nota de crédito electrónica". |
+| 2026-11-13 | Fecha de emisión hasta **3 días atrás** (R. S. 000003-2023/SUNAT); factura al contado o al crédito con cuotas. |
+| 2026-11-13 | Todo proceso se **confirma** antes de hacerse; mensajes con SweetAlert2 y fechas con flatpickr (traídos de Peajes, con el estilo de la app). |
+| 2026-11-13 | **Etapa 2 cerrada**; etapas 3–7 reorganizadas según lo ya hecho. |

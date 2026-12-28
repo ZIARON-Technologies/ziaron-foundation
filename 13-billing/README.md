@@ -10,6 +10,11 @@ Billing Platform forma parte del ecosistema de productos (ver [03-products](../0
 
 Facturación electrónica también aparece como módulo de administración dentro de Restaurant OS (ver [04-restaurant-os](../04-restaurant-os/README.md)), y es el **primer producto** de ZIARON: Fase 1 del roadmap (ver [09-roadmap](../09-roadmap/README.md)). Restaurant OS consumirá su API.
 
+## Estado actual
+
+👉 **[ESTADO-INVOICESYSTEM.md](ESTADO-INVOICESYSTEM.md)** — avance, funcionalidades, tecnología, estructura del
+backend y del frontend, forma de trabajo, cuentas y servicios, despliegue y lo que sigue (27/12/2026).
+
 ## Plan de construcción
 
 👉 **[PLAN-FACTURACION.md](PLAN-FACTURACION.md)** — documento principal del producto:
@@ -33,4 +38,6 @@ Facturación electrónica también aparece como módulo de administración dentr
 
 ## Estado
 
-Planificación lista (2026-11-10). **Desarrollo aún no iniciado**: la Etapa 0 (estructura de backend y frontend) arranca cuando se indique.
+Etapas 0 a 8 cerradas en código (27/12/2026); ciclo completo aceptado en SUNAT beta (factura, boleta, notas, baja y
+resumen). Sigue el despliegue en Azure y los pilotos. Detalle en [ESTADO-INVOICESYSTEM.md](ESTADO-INVOICESYSTEM.md);
+pendientes técnicos en `InvoiceSystemPE-API/docs/PENDIENTES.md`.

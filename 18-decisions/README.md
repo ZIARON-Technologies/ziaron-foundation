@@ -17,6 +17,14 @@ Esta sección contiene el registro de decisiones importantes de ZIARON Technolog
 | 7 | Persistencia: SQL Server + EF Core + Redis + Blob Storage | Ver [05-architecture](../05-architecture/README.md) |
 | 8 | Realtime: SignalR | Ver [05-architecture](../05-architecture/README.md) |
 | 9 | Infraestructura base: Docker, GitHub, GitHub Actions; Azure y Microsoft 365 marcados como futuros | Ver [07-infrastructure](../07-infrastructure/README.md) |
+| 10 | Microsoft 365 Empresa Básico con Teams para el correo y la colaboración de ZIARON (`@ziaron.com`), con MFA, cuenta de emergencia y SPF/DKIM/DMARC | 27/12/2026 |
+| 11 | La aplicación de facturación (API, Worker y frontend) se publica en Azure Container Apps; Vercel queda solo para la landing | 27/12/2026. Ver [plan de despliegue](../07-infrastructure/PLAN-DESPLIEGUE-AZURE.md) |
+| 12 | Tres ambientes en la nube: dev (desde `develop`), test (desde `main`) y prod (con aprobación) | 27/12/2026 |
+| 13 | Región de Azure: East US 2 | 27/12/2026 |
+| 14 | Una sola suscripción de Azure por ahora, con grupos de recursos y presupuestos por ambiente | 27/12/2026 |
+| 15 | El DNS de `ziaron.com` se queda en Vercel | 27/12/2026 |
+| 16 | El **sistema para ferreterías** es el segundo producto, antes que Restaurant OS (sale más rápido apoyándose en la facturación ya construida) | 27/12/2026. Ver [19-ferreteria](../19-ferreteria/README.md) |
+| 17 | Los productos facturan a través de la API pública de InvoiceSystemPE, no con su propia implementación | 27/12/2026 |
 
 ---
 

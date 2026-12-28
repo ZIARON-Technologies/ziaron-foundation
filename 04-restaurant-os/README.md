@@ -67,4 +67,6 @@ Sistema operativo para restaurantes, cafeterías, pollerías, pizzerías, chifas
 
 ## Estado
 
-MVP de Restaurant OS forma parte de la Fase 2 del roadmap, después de la facturación electrónica (primer producto), cuya API usará para emitir comprobantes (ver [09-roadmap](../09-roadmap/README.md)). Funcionalidades listadas arriba, pero sin PRD, wireframes ni modelo de datos aún.
+Pospuesto (27/12/2026): el **sistema para ferreterías** va antes ([19-ferreteria](../19-ferreteria/README.md)) porque
+puede salir más rápido. Restaurant OS sigue en la Fase 2, después de ferreterías, y usará la API de facturación para
+emitir comprobantes (ver [09-roadmap](../09-roadmap/README.md)). Funcionalidades listadas arriba, pero sin PRD, wireframes ni modelo de datos aún.

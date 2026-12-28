@@ -4,17 +4,23 @@ Esta sección contiene las decisiones de arquitectura técnica de ZIARON, incluy
 
 ---
 
+> **Stack vigente** (InvoiceSystemPE, 27/12/2026): .NET 11 + EF Core 11 + SQL Server, Angular 22 + Tailwind CSS 4,
+> QuestPDF, Azure (Container Apps, SQL, Blob, Key Vault, Communication Services). Estructura detallada de backend y
+> frontend en la sección 5 de [ESTADO-INVOICESYSTEM.md](../13-billing/ESTADO-INVOICESYSTEM.md). Los productos nuevos
+> (ferreterías) parten de esa misma arquitectura.
+
 ## Frontend
 
-- Angular
+- Angular (standalone, signals, OnPush)
+- Tailwind CSS con tokens propios (sin Bootstrap)
 - PWA
 - Design System
 
 ## Backend
 
-- .NET 10
-- ASP.NET Core
-- Arquitectura N Capas
+- .NET (hoy .NET 11)
+- ASP.NET Core Web API + Worker Service para procesos en segundo plano
+- Arquitectura en capas (Domain, Infrastructure, Application, Presentation) con reglas de dependencia verificadas por pruebas
 - Monolito Modular
 
 ## Persistencia
@@ -30,11 +36,11 @@ Esta sección contiene las decisiones de arquitectura técnica de ZIARON, incluy
 
 ## Infraestructura
 
-- Docker
+- Docker (solo para construir imágenes en GitHub Actions)
 - GitHub
 - GitHub Actions
-- Azure (futuro)
-- Microsoft 365 (futuro)
+- Azure Container Apps (decidido el 27/12/2026; ver [plan de despliegue](../07-infrastructure/PLAN-DESPLIEGUE-AZURE.md))
+- Microsoft 365 (activo para el correo y la colaboración de ZIARON)
 
 ---
 
@@ -48,4 +54,4 @@ Esta sección contiene las decisiones de arquitectura técnica de ZIARON, incluy
 
 ## Estado
 
-Stack tecnológico decidido a nivel de plataforma. Falta arquitectura detallada a nivel de producto y diagramas formales.
+Stack decidido y aplicado en InvoiceSystemPE. Falta la arquitectura del sistema para ferreterías y diagramas formales.
