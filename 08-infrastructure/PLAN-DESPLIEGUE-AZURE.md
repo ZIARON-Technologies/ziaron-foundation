@@ -265,18 +265,24 @@ producción sin pruebas.
 - [ ] Confirmar región, códigos de producto, subdominios y si el DNS se queda en Vercel.
 - [ ] Registrar las decisiones en `12-decisions`.
 
-### Fase 1 — Cuenta y gobierno
+### Fase 1 — Cuenta y gobierno (completada el 29/12/2026)
 
-1. [ ] Crear la cuenta de Azure con un correo de ZIARON (no personal). Suscripción de pago por uso.
-2. [ ] En Microsoft Entra ID: agregar `ziaron.com` como dominio personalizado (registro TXT en el DNS), activar MFA para
-       todo administrador (*Security defaults* o acceso condicional) y crear la cuenta de emergencia.
-3. [ ] Crear las suscripciones `ziaron-noprod` y `ziaron-prod`.
-4. [ ] **Presupuestos con alertas** por suscripción (al 50 %, 80 % y 100 %) a tu correo.
-5. [ ] Registrar los proveedores de recursos que se usarán (`Microsoft.App`, `Microsoft.Sql`, `Microsoft.KeyVault`,
-       `Microsoft.Storage`, `Microsoft.Communication`, `Microsoft.OperationalInsights`, `Microsoft.ContainerRegistry`).
-6. [ ] Activar Microsoft Defender for Cloud en su nivel gratuito (recomendaciones de seguridad).
-
-**Listo cuando:** entras con MFA, ves las dos suscripciones y recibes una alerta de prueba de presupuesto.
+1. [x] Cuenta de Azure con el correo de ZIARON (`wgomezpr@ziaron.com`), en el tenant de `ziaron.com`.
+2. [x] Microsoft Entra ID: dominio `ziaron.com` verificado, MFA para administradores (*Security defaults*) y cuenta de
+       emergencia (`emergencia@ziaron.onmicrosoft.com`).
+3. [x] Una sola suscripción, renombrada a **ziaron subscription** (decisión del 27/12/2026; `prod` se separa cuando
+       haya equipo o clientes que lo justifiquen).
+4. [x] Presupuesto **`presupuesto-zrn-general`**: US$30 al mes, alertas de costo real al 50 %, 80 % y 100 % y de costo
+       previsto al 100 %, a `wgomezpr@ziaron.com` y un correo de respaldo, en español. Quedó en el ámbito de la cuenta
+       de facturación (el portal no ofreció la suscripción): cubre todo lo que se cobre en Azure. Los presupuestos por
+       producto (`presupuesto-zrn-<código>`) irán sobre sus grupos de recursos.
+5. [x] Proveedores de recursos registrados: `Microsoft.App`, `Microsoft.Sql`, `Microsoft.KeyVault`, `Microsoft.Storage`,
+       `Microsoft.OperationalInsights`, `Microsoft.Insights`, `Microsoft.ContainerRegistry`,
+       `Microsoft.ManagedIdentity` y `Microsoft.Communication`.
+6. [x] Microsoft Defender for Cloud en su nivel gratuito (viene activo).
+7. [x] Recursos existentes revisados: solo `rg-zrn-correo` (Email Communication Service `ecs-zrn` con el dominio
+       `notificaciones.ziaron.com` y Communication Services `acs-zrn`), ya con la convención de nombres y etiquetado
+       (`empresa`, `producto=zrn`, `ambiente=compartido`, `responsable`, `costo`).
 
 ### Fase 2 — Repositorio de infraestructura
 

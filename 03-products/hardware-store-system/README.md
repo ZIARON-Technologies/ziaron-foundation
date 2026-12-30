@@ -65,5 +65,4 @@ Un sistema web adaptable a computadora, tablet y teléfono que ayude a ferreter�
 
 ## Siguiente paso
 
-Que el agente de planificación proponga, con Wilmer: PRD del MVP, módulos y flujos principales, modelo de datos
-inicial, integración con la API de facturación y etapas de trabajo (paso a paso, como en InvoiceSystemPE).
+Revisar con Wilmer el [plan preliminar de construcción](PLAN-CONSTRUCCION.md): estructura propuesta, módulos, etapas, integración y despliegue. Después se definirá el PRD del MVP y se dividirá cada etapa en pasos verificables; aún no se ha iniciado la implementación.
