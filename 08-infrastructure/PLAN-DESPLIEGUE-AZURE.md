@@ -147,7 +147,7 @@ flowchart LR
 | Configuración por variables de entorno | API/UI | `appsettings.Staging.json` / `Production.json` sin secretos; el resto en Key Vault |
 | Bundle de migraciones EF Core | API | `dotnet ef migrations bundle` → imagen del Job |
 | `ProxyInverso` con la red de Container Apps | API | Para la IP real del cliente y los límites de peticiones |
-| Health checks separados (vida / listo) | API | Ya existe `/api/health`; agregar el de "listo" (SQL, Key Vault) |
+| Health checks separados | API | Ya existe `/api/health` (la aplicación responde); agregar `/api/health/ready` (llega a SQL, Key Vault y Storage) |
 | Límite de peticiones distribuido | API | Solo si producción usa más de 1 réplica de la API |
 
 Ninguno de estos cambios conecta servicios reales por sí solo: se prueban en local y en dev.
@@ -291,12 +291,15 @@ producción sin pruebas.
 2. [ ] Estructura:
    ```
    bicep/
-     plataforma/      (Container Apps env, Log Analytics, ACR, ACS)
-     producto/        (módulo reutilizable: SQL db, Key Vault, Storage, identidad, apps, job)
-     parametros/      (isp.dev.bicepparam, isp.test.bicepparam, isp.prod.bicepparam, …)
+     platform/        (por ambiente: Log Analytics, entorno de Container Apps; registro de imágenes compartido)
+     product/         (plantilla de cada producto: SQL db, Key Vault, Storage, identidad, apps, job)
+     modules/         (piezas reutilizables)
+     parameters/      (platform.dev.bicepparam, isp.dev.bicepparam, isp.test.bicepparam, …)
    .github/workflows/  (flujos reutilizables de despliegue para cualquier producto)
    docs/               (runbooks: restaurar backup, rotar secretos, revertir versión)
    ```
+   Estado (29/12/2026): repositorio creado; plataforma de dev escrita (`bicep/platform`, `bicep/modules`), pendiente de
+   desplegar.
 3. [ ] Rama `main` protegida; todo cambio a infraestructura entra por pull request con `what-if` (vista previa de
        cambios) en el PR.
 
@@ -321,13 +324,14 @@ producción sin pruebas.
 
 Los cambios de la tabla de la sección 3, en una rama `feature/*` desde `develop` (como siempre), con pruebas:
 
-1. [ ] Dockerfiles (`api`, `worker`, `ui`) y un `docker compose` para levantarlo todo en local.
+1. [ ] Dockerfiles (`api`, `worker`, `ui`); sin `docker compose` local (decisión del 27/12/2026: la PC sigue con
+       Visual Studio y `ng serve`).
 2. [ ] Transporte de correo Azure y almacenamiento Blob.
 3. [ ] Conexión a SQL por identidad administrada; configuración por variables de entorno.
 4. [ ] Bundle de migraciones.
 5. [ ] El CI actual sigue validando build y pruebas en cada PR; se agrega la construcción de imágenes.
 
-**Listo cuando:** `docker compose up` levanta la aplicación completa en tu PC.
+**Listo cuando:** las tres imágenes se construyen en GitHub Actions y arrancan en dev.
 
 ### Fase 5 — Infraestructura del producto (dev → test → prod)
 

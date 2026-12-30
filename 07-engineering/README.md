@@ -1,6 +1,8 @@
 # Ingeniería
 
-Esta sección define los principios, estándares y prácticas de ingeniería de ZIARON Technologies, incluyendo calidad de código, convenciones, Git Flow, revisiones, pruebas, documentación y mantenibilidad.
+Esta sección define los principios, estándares y prácticas de ingeniería de ZIARON Technologies: forma de trabajo,
+reglas de desarrollo, flujo de Git, versiones y peer review. **Aplica a todos los productos** y a cualquier persona o
+agente (Claude, Codex) que trabaje en ellos. Lo propio de cada producto vive en su repositorio y se suma a esto.
 
 ---
 
@@ -15,9 +17,19 @@ Esta sección define los principios, estándares y prácticas de ingeniería de 
 
 ---
 
-## Forma de trabajo (vigente desde InvoiceSystemPE)
+## Documentos
 
-Aplica a todos los productos y a cualquier persona o agente que trabaje en ellos.
+| Documento | Qué define |
+|---|---|
+| [Reglas generales](development-rules/GENERALES.md) | Lo que todo código cumple: sin *hardcode*, comentarios, nombres, seguridad, pruebas y PR |
+| [Reglas .NET](development-rules/DOTNET.md) · [Angular](development-rules/ANGULAR.md) · [SQL](development-rules/SQL.md) | Lo propio de cada tecnología |
+| [Peer review](PEER-REVIEW.md) | Cómo se revisa cada PR: solo lo que cambia, resultado por regla y veredicto |
+| [Flujo de Git](FLUJO-GIT.md) | Ramas, pull requests, formas de integrar, versiones y roles |
+| [Despliegue y operación](../09-devops/DESPLIEGUE-Y-OPERACION.md) | Ambientes, rollback, alertas y emergencias |
+
+---
+
+## Forma de trabajo
 
 1. **Paso a paso.** Primero lo funcional y luego la infraestructura. Se termina un paso, Wilmer lo prueba y solo con
    su confirmación se pasa al siguiente. Decisiones que afecten costo, seguridad o datos se preguntan antes.
@@ -25,46 +37,33 @@ Aplica a todos los productos y a cualquier persona o agente que trabaje en ellos
    los cambios al instante en el working tree.
 3. **Sin commits de los agentes.** Nada de commit, push ni pull request por cuenta propia: los cambios quedan en el
    working tree y se entregan **mensajes de commit sugeridos** por repo; Wilmer revisa cada archivo y hace el commit.
-4. **Ramas (Git Flow simplificado).** `main` y `develop` protegidas (solo por PR). Cada etapa o tarea en
-   `feature/<nombre>` creada **desde `develop`**, y solo después de que Wilmer pruebe e integre la anterior.
-   `develop` → ambiente dev, `main` → test y, con aprobación, producción.
-5. **Documentar.** Cada repo tiene `README.md` (qué es y cómo levantarlo), `CLAUDE.md` (reglas para desarrollar) y
-   `docs/PENDIENTES.md` (única lista de pendientes y dudas). Las decisiones de empresa van en
-   [decisiones](../12-decisions/README.md).
+4. **Ramas y versiones** según el [flujo de Git](FLUJO-GIT.md). Una rama nueva sale **desde `develop`** y solo después
+   de que Wilmer pruebe e integre la anterior.
+5. **Reglas antes de programar.** Personas y agentes leen las reglas de desarrollo (globales y del producto) antes de
+   escribir código; todo PR pasa por el [peer review](PEER-REVIEW.md).
+6. **Documentar.** Cada repo tiene `README.md` (qué es y cómo levantarlo), `CLAUDE.md` (contexto y convenciones para
+   desarrollar), `docs/REGLAS-DESARROLLO.md` (reglas propias del producto) y `docs/PENDIENTES.md` (única lista de
+   pendientes y dudas). Las decisiones de empresa van en [decisiones](../12-decisions/README.md).
 
-## Estándares de código
+## Nombres
 
-**.NET**
-- Cero advertencias y cero mensajes del analizador (analizadores de .NET y SonarLint), con `-warnaserror` en el CI.
-- La configuración va en cada `.csproj`: **sin** `.editorconfig`, `Directory.Build.props`, `global.json`,
-  `dotnet-tools.json` ni `GlobalSuppressions.cs`. Supresiones puntuales con justificación en el código.
-- Archivos `.cs` sin línea vacía al final; `using` agrupados (System primero); PascalCase / camelCase.
-- Prácticas modernas de C#, explicando la sintaxis nueva. Listas: `[.. consulta]` cuando el tipo de destino es
-  conocido y `.ToList()` con `var` (lo pide el analizador, IDE0305).
-- Nullable deshabilitado: no usar el operador `!`.
-- Nombres **neutrales**, que no amarren a un canal o proveedor (por ejemplo, no `Sms` ni `SegundoFactor`).
-- SQL Server: nada de `nvarchar` ni tipos antiguos; tipos modernos. Una migración inicial mientras no haya
-  producción.
-- Textos y comentarios en español; evitar la palabra "todo" en comentarios (SonarLint la marca como `TODO`).
-
-**Nombres**
 - Carpetas y repositorios en inglés (`HardwareStoreSystem-API`, `03-products/hardware-store-system`); contenido,
-  documentación y textos de la interfaz en español.
+  documentación y textos de la interfaz en español. Rutas de la API y nombres técnicos (`/api/health`,
+  `/api/health/ready`) en un solo idioma, sin mezclar.
 - Cada producto tiene un código interno de 3 letras (`isp`, `hss`, `ros`…) para Azure, presupuestos y etiquetas; ver
   [identidad de cada producto](../03-products/README.md#identidad-de-cada-producto).
 
-**Angular**
-- Standalone, `OnPush`, `inject()`, signals; ESLint sin errores; diseño por tokens (sin colores fijos).
-- Comandos sin `npx`: `ng serve`, `ng build`, `ng test`, `npm install`.
-- Probar en modo claro y oscuro y de 320 px a 4K.
+## Herramientas comunes
 
-**Seguridad**
-- Nunca secretos en el repo, logs, URLs ni localStorage; nunca pedir secretos por chat. Local: user-secrets; nube:
-  Key Vault.
+- .NET: analizadores de .NET y SonarLint; comandos `dotnet build`, `dotnet test`.
+- Angular: ESLint (con reglas de Angular y accesibilidad) y Prettier; comandos sin `npx` (`ng serve`, `ng build`,
+  `ng test`, `ng lint`, `npm install`).
+- Secretos: user-secrets en la PC y Key Vault en la nube; nunca en el repo, logs, URLs ni localStorage, y nunca se
+  piden por chat.
 
 ---
 
 ## Estado
 
-Forma de trabajo y estándares definidos y aplicados en InvoiceSystemPE (detalle por repo en sus `CLAUDE.md`). Los
-productos nuevos los adoptan desde el inicio.
+Reglas globales, peer review y flujo de Git definidos el 29/12/2026 (decisiones 21 a 24). Los controles automáticos y
+la revisión con IA se activan en la Fase 6 del [plan de despliegue](../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md).

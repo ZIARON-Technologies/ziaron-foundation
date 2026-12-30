@@ -12,7 +12,8 @@ Esta sección documenta las prácticas DevOps de ZIARON, incluyendo integración
 
 Ver [08-infrastructure](../08-infrastructure/README.md).
 
-Propuesta de ambientes (dev, test, prod), ramas y flujo de CI/CD con GitHub Actions:
+Cómo viaja un cambio, rollback, alertas y emergencias: [despliegue y operación](DESPLIEGUE-Y-OPERACION.md).
+Ramas, pull requests y versiones: [flujo de Git](../07-engineering/FLUJO-GIT.md). Infraestructura y fases:
 [plan de despliegue en Azure](../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md).
 
 ## Estado
