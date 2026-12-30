@@ -46,6 +46,30 @@ prod) y deja cada versión identificada.
    `develop`; si ya está en producción, `hotfix/*` desde `main`. Un rollback no necesita la rama: solo devuelve el
    tráfico a la versión anterior, y la corrección sale como versión nueva.
 
+## Migraciones de base de datos
+
+Todo el equipo desarrolla contra la **base de dev compartida** (`sqldb-zrn-isp-dev`). Las ramas **sin** migración (la
+mayoría) no siguen nada especial. Las ramas **con** migración siguen el **turno de migración**:
+
+| Paso | Qué hace el desarrollador |
+|---|---|
+| 1. Pide el turno | Avisa en el canal del equipo: "Tomo el turno de migración: agrego la tabla X". **Solo una persona tiene el turno a la vez**; si otra lo tiene, espera. |
+| 2. Aplica y prueba | Aplica su migración en la base de dev (`dotnet ef database update`) y prueba. Para corregirla: la revierte (`dotnet ef database update <migración anterior>`), la quita (`dotnet ef migrations remove`), la regenera y la vuelve a aplicar. Si a alguien del equipo le falla algo por su cambio, la revierte de inmediato. |
+| 3. Revierte antes del PR | Con la rama lista, **revierte su migración en la base**, que vuelve a quedar igual que `develop`. En la rama deja **una sola migración** con el cambio final, aunque durante el desarrollo haya generado varias. |
+| 4. PR e integración | El PR pasa el peer review y, al integrarse, **el despliegue aplica la migración** en dev. Desde ahí es oficial. |
+| 5. Libera el turno | Avisa: "Turno libre". |
+
+Reglas de apoyo:
+
+- **Borrar, renombrar o cambiar el tipo** de una columna se hace en dos PR: primero el código deja de usarla y luego
+  otra migración la elimina ([SQL-07](development-rules/SQL.md)). Así nunca rompe el código de los demás.
+- **Una sola migración por rama** ([SQL-09](development-rules/SQL.md)), validada por el CI.
+- **Integración una por una:** la protección de `develop` exige que la rama esté al día antes de integrar. Si otra
+  migración entró antes, se trae `develop` y se regenera la migración encima.
+- **Nunca se edita una migración ya integrada**: cualquier cambio posterior es una migración nueva en otra rama.
+- **Si algo sale mal**, lo revierte quien tiene el turno. Si la base quedó desalineada y no se sabe por qué, se
+  reconstruye: base nueva, el despliegue aplica las migraciones de `develop` y se cargan las semillas.
+
 ## Versiones
 
 - **La versión no se escribe en ningún archivo** (ni `.csproj`, ni `AssemblyInfo`, ni `package.json` a mano): es una

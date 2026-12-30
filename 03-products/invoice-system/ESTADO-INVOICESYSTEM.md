@@ -143,10 +143,11 @@ La API se consume en el **mismo origen** (`/api/`; en desarrollo, `proxy.conf.js
 - Frontend, API y Worker en **Azure Container Apps** (imágenes Docker construidas por GitHub Actions; no se usa
   Docker en la PC).
 - Ambientes **dev** (desde `develop`, automático), **test** (desde `main`, automático) y **prod** (con aprobación de
-  Wilmer). Base de dev sin cambios manuales: todo por migraciones.
+  Wilmer). Base de dev compartida: los cambios de esquema siguen el turno de migración.
 - **Rollback** por revisiones de Container Apps: el tráfico pasa a la versión nueva solo si responde sana.
 - Región **East US 2**, una sola suscripción con grupos de recursos y presupuesto por ambiente, DNS en Vercel.
-- Subdominios: `facturacion.ziaron.com`, `facturacion.test.ziaron.com`, `facturacion.dev.ziaron.com`.
+- Subdominios: `invoicesystem.ziaron.com`, `invoicesystem.test.ziaron.com`, `invoicesystem.dev.ziaron.com`.
+- Un servidor SQL por ambiente; base de dev compartida con turno de migración (decisiones 26 y 27).
 
 ## 9. Lo que sigue (orden acordado)
 

@@ -91,7 +91,7 @@ feature/*  ──PR──▶  develop  ──(auto)──▶  dev
 
 ```mermaid
 flowchart LR
-  U[Usuario] -->|https://facturacion.ziaron.com| W
+  U[Usuario] -->|https://invoicesystem.ziaron.com| W
   subgraph CAE[Container Apps Environment - un ambiente]
     W[ui: nginx con el Angular compilado] -->|/api/* red interna| A[api: ASP.NET Core]
     K[worker: emisión, reintentos, correos]
@@ -161,10 +161,10 @@ El dominio `ziaron.com` está registrado en **Vercel**, donde vive la landing. P
 | Nombre | Apunta a | Para qué |
 |---|---|---|
 | `ziaron.com`, `www.ziaron.com` | Vercel | Landing (sin cambios) |
-| `facturacion.ziaron.com` | Container Apps (prod) | InvoiceSystemPE producción |
-| `facturacion.test.ziaron.com` | Container Apps (test) | Pruebas / certificación |
-| `facturacion.dev.ziaron.com` | Container Apps (dev) | Desarrollo |
-| `ferreteria.ziaron.com` (+ `.test` y `.dev`) | Container Apps | Segundo producto (cuando exista) |
+| `invoicesystem.ziaron.com` | Container Apps (prod) | InvoiceSystemPE producción |
+| `invoicesystem.test.ziaron.com` | Container Apps (test) | Pruebas / certificación |
+| `invoicesystem.dev.ziaron.com` | Container Apps (dev) | Desarrollo |
+| `hardwarestore.ziaron.com` (+ `.test` y `.dev`) | Container Apps | Segundo producto (cuando exista) |
 | `notificaciones.ziaron.com` | Azure Communication Services | Remitente de los correos de los sistemas (`no-responder@notificaciones.ziaron.com`) |
 | `status.ziaron.com` | (futuro) | Página de estado |
 | `docs.ziaron.com` | (futuro) | Documentación pública / API |
@@ -174,8 +174,12 @@ Criterios:
 
 - **Patrón `<producto>.<ambiente>.ziaron.com`**, con producción sin ambiente. Cada ambiente es un host distinto, así
   que las cookies no se mezclan (la cookie de sesión debe seguir siendo *host-only*, sin atributo `Domain`).
-- **El subdominio es funcional (`facturacion`), no el nombre comercial** ("InvoiceSystem" puede cambiar). Si un
-  producto tiene su propio dominio más adelante, se agrega como dominio adicional sin romper el anterior.
+- **El subdominio es el nombre del producto** (`invoicesystem`, `hardwarestore`), en minúsculas y sin guiones, para
+  que se lea como un producto que se vende y no como un sistema interno (decisión del 30/12/2026, reemplaza
+  `facturacion`/`ferreteria`). Si el nombre comercial cambia o el producto paga su **dominio propio**
+  (`invoicesystem.pe`, por ejemplo), se agrega como dominio adicional sin romper el anterior.
+- **Crecimiento:** cada producto usa 3 registros DNS (uno por ambiente). No tienen costo y se declaran como código al
+  crear el producto, así que 50 o 100 productos no se administran a mano.
 - **Correo en un subdominio propio** (`notificaciones.`): protege la reputación de `ziaron.com` y no choca con el
   correo de personas (Microsoft 365, `contacto@ziaron.com`) cuando se contrate.
 - La lista "Subdominios previstos" de [08-infrastructure](README.md) (`app.`, `billing.`, `auth.`…) queda reemplazada
@@ -189,6 +193,40 @@ Criterios:
 - **Opción B (más adelante):** delegar el DNS a una zona de **Azure DNS** (los registros también quedan como código en
   Bicep). El dominio sigue registrado en Vercel; se cambian los *nameservers* y se recrea el registro de la landing. Hacerlo
   en un momento tranquilo y con todos los registros copiados antes.
+
+---
+
+## Bases de datos y acceso
+
+Decidido el 30/12/2026.
+
+**Un servidor de Azure SQL por ambiente**, con las bases de todos los productos de ese ambiente:
+
+| Servidor | Bases | Quién cambia el esquema |
+|---|---|---|
+| `sql-zrn-dev` | `sqldb-zrn-isp-dev` (y la de cada producto futuro) | El despliegue, más la migración de quien tiene el [turno](../07-engineering/FLUJO-GIT.md#migraciones-de-base-de-datos) |
+| `sql-zrn-test` | `sqldb-zrn-isp-test` | Solo el despliegue |
+| `sql-zrn-prod` | `sqldb-zrn-isp-prod` | Solo el despliegue, con aprobación |
+
+- El servidor es un contenedor lógico y **no se cobra**; se cobra cada base. Separar los ambientes no cuesta más y
+  cada uno tiene sus propios permisos, firewall y administradores.
+- Azure exige que la base esté en el mismo grupo de recursos que su servidor, así que servidor y bases van en
+  `rg-zrn-plataforma-<amb>`; el costo por producto se sigue con la etiqueta `producto`.
+- **Las aplicaciones** (API, Worker, job de migraciones) se conectan con **identidad administrada**, sin usuario ni
+  contraseña en la configuración.
+- **Las personas** se conectan con su **cuenta de ZIARON** (Microsoft Entra, con MFA) desde SSMS, Visual Studio o
+  Azure Data Studio. Sin usuarios SQL con contraseña. El firewall de `sql-zrn-dev` permite la IP de cada colaborador
+  (paso del alta; se actualiza si su IP cambia). Al irse un colaborador, se desactiva su cuenta y pierde el acceso.
+- **Desarrollo:** todo el equipo trabaja contra la base de dev compartida; no hay bases personales ni por rama. Los
+  cambios de esquema siguen el protocolo de [turno de migración](../07-engineering/FLUJO-GIT.md#migraciones-de-base-de-datos).
+- **Si la base de dev queda desalineada** y no se sabe por qué, se reconstruye: base nueva, el despliegue aplica las
+  migraciones de `develop` y se cargan las semillas. En dev todo sale del código, no hacen falta backups.
+- **Costo:** la oferta gratuita da unos 100 000 segundos de vCore al mes (unas 55 horas a la capacidad mínima). Con
+  varias personas conectadas todo el día se agota antes de fin de mes: hay que elegir entre pausar la base hasta el
+  mes siguiente o pagar el excedente (del orden de US$40–50 al mes con un equipo a jornada completa; confirmar con la
+  calculadora de Azure en la fase 5). Revisar el presupuesto cuando entren colaboradores.
+- **[Decidir]** Datos de prueba compartidos en dev: cuentas y empresas por colaborador, una cuenta común con varias
+  empresas e historial, o ambas.
 
 ---
 
@@ -230,7 +268,7 @@ guiones o tienen límite de longitud, por eso el código de empresa (`zrn`) y de
 | Container Apps environment | `cae-zrn-prod` (compartido por los productos del ambiente) |
 | Container App | `ca-zrn-isp-api-prod`, `ca-zrn-isp-worker-prod`, `ca-zrn-isp-ui-prod` |
 | Job de migraciones | `caj-zrn-isp-migrar-prod` |
-| SQL server / base | `sql-zrn-prod` / `sqldb-zrn-isp-prod` |
+| SQL server / base | `sql-zrn-prod` / `sqldb-zrn-isp-prod` (ver [bases de datos](#bases-de-datos-y-acceso)) |
 | Key Vault (máx. 24) | `kv-zrn-isp-prod` |
 | Storage (sin guiones, máx. 24) | `stzrnispprod` |
 | Application Insights | `appi-zrn-isp-prod` |
@@ -337,18 +375,19 @@ Los cambios de la tabla de la sección 3, en una rama `feature/*` desde `develop
 
 Con el módulo `bicep/producto` y los parámetros de cada ambiente:
 
-1. [ ] Base `sqldb-zrn-isp-<amb>` (oferta gratuita en dev/test). Administrador de SQL = grupo de Entra ID; sin usuarios
+1. [ ] Base `sqldb-zrn-isp-<amb>` en el servidor `sql-zrn-<amb>` (oferta gratuita en dev/test; ver
+       [bases de datos](#bases-de-datos-y-acceso)). Administrador de SQL = grupo de Entra ID; sin usuarios
        con contraseña. Las identidades de `api`, `worker` y del job obtienen solo los permisos que usan.
 2. [ ] Key Vault con RBAC, *soft delete* y **protección contra purga** (en prod). Secretos: `Jwt:Clave`, claves de
        pago, token de consulta RUC/DNI, cadena de conexión de ACS (o, mejor, identidad administrada también para ACS).
 3. [ ] Storage con contenedores `documentos`, `constancias`, `llaves-proteccion`; versionado y *soft delete* activos;
        acceso público deshabilitado.
 4. [ ] Container Apps `ui` (ingreso externo), `api` (ingreso interno), `worker` (sin ingreso) y el job de migraciones.
-5. [ ] Dominio personalizado y certificado administrado (gratuito) en `ui`: `facturacion.dev.ziaron.com`, etc.
+5. [ ] Dominio personalizado y certificado administrado (gratuito) en `ui`: `invoicesystem.dev.ziaron.com`, etc.
        Requiere un CNAME y un TXT de verificación en el DNS.
 6. [ ] Application Insights conectado a los tres contenedores.
 
-**Listo cuando:** `https://facturacion.dev.ziaron.com` carga, se crea una cuenta, llega el código por correo y se emite
+**Listo cuando:** `https://invoicesystem.dev.ziaron.com` carga, se crea una cuenta, llega el código por correo y se emite
 una boleta a SUNAT beta.
 
 ### Fase 6 — CI/CD con GitHub Actions
@@ -391,7 +430,7 @@ Checklist (todo debe estar en "sí" antes de abrir a clientes):
       versionado de Blob; plazo legal de conservación de comprobantes confirmado con un contador. **[Decidir]**
 - [ ] Alertas: errores 5xx, latencia, Worker detenido, cola de emisión atascada, rechazos de SUNAT, certificados por
       vencer, presupuesto.
-- [ ] Prueba de disponibilidad (*availability test*) sobre `facturacion.ziaron.com`.
+- [ ] Prueba de disponibilidad (*availability test*) sobre `invoicesystem.ziaron.com`.
 - [ ] Documentos públicos: términos, privacidad (Ley 29733 de datos personales), condiciones de pago.
 - [ ] Runbooks escritos: revertir versión, restaurar base, rotar un secreto, qué hacer si SUNAT no responde.
 - [ ] Contacto de soporte publicado.
@@ -407,7 +446,7 @@ Checklist (todo debe estar en "sí" antes de abrir a clientes):
 
 ## 7. Agregar un producto nuevo (ej. ferretería)
 
-1. Código (`hss`, ya asignado) y subdominio (`ferreteria`).
+1. Código (`hss`, ya asignado) y subdominio (`hardwarestore`).
 2. Crear `hss.dev/test/prod.bicepparam` y desplegar el módulo `producto` (usa los mismos Container Apps environments,
    registro, correo y monitoreo).
 3. En los repos del producto: Dockerfiles y el flujo reutilizable de `ziaron-infrastructure`.

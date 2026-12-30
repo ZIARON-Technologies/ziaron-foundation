@@ -50,7 +50,7 @@ Un sistema web adaptable a computadora, tablet y teléfono que ayude a ferreter�
 - Despachos a obra con guía de remisión.
 - ¿Multiempresa y multisede desde el inicio, como InvoiceSystemPE?
 - Nombre comercial (los productos **no** llevan el nombre de la empresa; ZIARON firma como autora) y subdominio
-  (`ferreteria.ziaron.com` previsto en el plan de despliegue; código de producto `hss`).
+  (`hardwarestore.ziaron.com` previsto en el plan de despliegue; código de producto `hss`).
 
 ## Lo que se reutiliza de InvoiceSystemPE
 

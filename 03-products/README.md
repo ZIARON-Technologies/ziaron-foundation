@@ -14,13 +14,13 @@ El portafolio reúne productos para clientes e iniciativas propias de uso intern
 
 Única referencia para nombrar un producto fuera de su texto comercial. El **código** son las iniciales en inglés del
 nombre del producto (3 letras, minúsculas), es interno (recursos de Azure, presupuestos, etiquetas, archivos de
-parámetros) y no cambia aunque cambie el nombre comercial. El **subdominio** es público y va en español porque lo ven
-los clientes.
+parámetros) y no cambia aunque cambie el nombre comercial. El **subdominio** es público y usa el nombre del producto en
+minúsculas, porque lo ven los clientes (decisión 25).
 
 | Producto | Código | Repositorios | Subdominio (prod) | Nombre comercial |
 |---|---|---|---|---|
-| InvoiceSystemPE | `isp` | `InvoiceSystemPE-API`, `InvoiceSystemPE-UI` | `facturacion.ziaron.com` | InvoiceSystem (puede cambiar) |
-| Hardware Store System | `hss` | `HardwareStoreSystem-API`, `HardwareStoreSystem-UI` (previstos) | `ferreteria.ziaron.com` | Por definir |
+| InvoiceSystemPE | `isp` | `InvoiceSystemPE-API`, `InvoiceSystemPE-UI` | `invoicesystem.ziaron.com` | InvoiceSystem (puede cambiar) |
+| Hardware Store System | `hss` | `HardwareStoreSystem-API`, `HardwareStoreSystem-UI` (previstos) | `hardwarestore.ziaron.com` | Por definir |
 | Restaurant OS | `ros` | Por definir | Por definir | Por definir |
 | Identity Platform (interno) | `idp` | Por definir | — | — |
 | AI Platform (interno) | `aip` | Por definir | — | — |

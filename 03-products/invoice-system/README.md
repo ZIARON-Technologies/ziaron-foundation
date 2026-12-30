@@ -6,7 +6,7 @@ Esta sección documenta la plataforma de facturación de ZIARON, incluyendo fact
 
 ## Contexto
 
-Billing Platform forma parte del ecosistema de productos (ver [03-products](../README.md)). El dominio de producción previsto es **facturacion.ziaron.com**; el esquema completo se encuentra en el [plan de despliegue](../../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md#4-dominios-y-subdominios).
+Billing Platform forma parte del ecosistema de productos (ver [03-products](../README.md)). El dominio de producción previsto es **invoicesystem.ziaron.com**; el esquema completo se encuentra en el [plan de despliegue](../../08-infrastructure/PLAN-DESPLIEGUE-AZURE.md#4-dominios-y-subdominios).
 
 Facturación electrónica también aparece como módulo de administración dentro de Restaurant OS (ver [03-products/restaurant-os](../restaurant-os/README.md)), y es el **primer producto** de ZIARON: Fase 1 del roadmap (ver [05-roadmap](../../05-roadmap/README.md)). Restaurant OS consumirá su API.
 
