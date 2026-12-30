@@ -29,6 +29,7 @@ Las entradas 1–9 conservan el contexto fundacional histórico. En particular, 
 | 17 | Los productos facturan a través de la API pública de InvoiceSystemPE, no con su propia implementación | 27/12/2026 |
 | 18 | Código interno de cada producto: iniciales en inglés de su nombre, 3 letras en minúsculas, únicos y permanentes (`isp`, `hss`, `ros`, `idp`, `aip`; lo compartido usa `zrn`). Los subdominios públicos van en español | 27/12/2026. Ver [identidad de cada producto](../03-products/README.md#identidad-de-cada-producto) |
 | 19 | Carpetas y repositorios con nombre en inglés; contenido, documentación y textos de la interfaz en español | 27/12/2026 |
+| 20 | Retención de registros: eventos técnicos 90 días en la base y luego se borran; seguridad (inicios de sesión, MFA, contraseñas, permisos) y negocio (emisiones, anulaciones, notas, cambios de empresa) 12 meses en la base y luego archivo inmutable en Blob hasta 5 años; comprobantes (XML, CDR, PDF) nunca antes de 5 años. Purga mensual del Worker a las 3 a. m. (hora de Perú), por lotes, solo después de archivar; plazos configurables | 29/12/2026. Referencias: PCI DSS 10.5.1 (12 meses, 3 a mano) y Código Tributario art. 87 num. 7 (5 años o la prescripción, el mayor). Confirmar con contador antes de producción |
 
 ---
 
