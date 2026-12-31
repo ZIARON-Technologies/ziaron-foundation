@@ -70,6 +70,24 @@ Reglas de apoyo:
 - **Si algo sale mal**, lo revierte quien tiene el turno. Si la base quedó desalineada y no se sabe por qué, se
   reconstruye: base nueva, el despliegue aplica las migraciones de `develop` y se cargan las semillas.
 
+## Protección de ramas en GitHub
+
+Cada repositorio tiene el ruleset **"Proteger ramas principales"** sobre `main` y `develop`. La plantilla está en
+`ziaron-infrastructure/github/rulesets/proteger-ramas-principales.json` y se importa en **Settings → Rules → Rulesets
+→ New ruleset → Import a ruleset**.
+
+| Regla | Para qué |
+|---|---|
+| Restrict deletions | Nadie puede borrar las ramas principales |
+| Block force pushes | Nadie puede reescribir su historial |
+| Require a pull request before merging | Todo cambio entra por PR, integrado con squash o merge commit (sin rebase). Aprobaciones requeridas: **0** mientras haya una sola persona (GitHub no deja aprobar el PR propio); **1** desde que entra el primer colaborador |
+| Require status checks to pass | Se agrega en la fase 6: build, pruebas, título del PR y peer review con IA |
+
+**Limitación vigente:** en repositorios privados, GitHub solo **hace cumplir** los rulesets con el plan **GitHub
+Team** (el ruleset aparece con un ícono naranja y el aviso "won't be enforced"). Mientras la organización esté en el
+plan gratuito, las reglas son un acuerdo: no se sube directo a `main` ni a `develop`. Se pasa a GitHub Team cuando
+entre el primer colaborador o se activen los flujos de la fase 6, lo que ocurra primero.
+
 ## Versiones
 
 - **La versión no se escribe en ningún archivo** (ni `.csproj`, ni `AssemblyInfo`, ni `package.json` a mano): es una
