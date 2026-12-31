@@ -324,9 +324,9 @@ producción sin pruebas.
 
 ### Fase 2 — Repositorio de infraestructura
 
-1. [ ] Crear el repo `ziaron-infrastructure` en la organización de GitHub (lleva el nombre de la empresa porque es de
+1. [x] Crear el repo `ziaron-infrastructure` en la organización de GitHub (lleva el nombre de la empresa porque es de
        la empresa, igual que `ziaron-foundation`).
-2. [ ] Estructura:
+2. [x] Estructura:
    ```
    bicep/
      platform/        (por ambiente: Log Analytics, entorno de Container Apps; registro de imágenes compartido)
@@ -336,17 +336,18 @@ producción sin pruebas.
    .github/workflows/  (flujos reutilizables de despliegue para cualquier producto)
    docs/               (runbooks: restaurar backup, rotar secretos, revertir versión)
    ```
-   Estado (29/12/2026): repositorio creado; plataforma de dev escrita (`bicep/platform`, `bicep/modules`), pendiente de
-   desplegar.
-3. [ ] Rama `main` protegida; todo cambio a infraestructura entra por pull request con `what-if` (vista previa de
-       cambios) en el PR.
+   Estado (30/12/2026): repositorio creado; plataforma de dev escrita (`bicep/platform`, `bicep/modules`) y desplegada.
+   `product/`, `.github/workflows/` y `docs/` se crean en las fases 5 y 6.
+3. [ ] Ramas `main` y `develop` protegidas con el ruleset de `github/rulesets` (hecho el 30/12/2026; GitHub lo hace
+       cumplir al pasar a GitHub Team). Pendiente para la fase 6: `what-if` automático en cada PR.
 
 ### Fase 3 — Plataforma compartida
 
-1. [ ] Container Registry `crzrn` (plan Basic) en `rg-zrn-compartido`.
+1. [x] Container Registry `crzrn` (plan Basic, sin usuario administrador) en `rg-zrn-compartido`. Creado el 30/12/2026.
 2. [ ] Log Analytics por ambiente con **límite diario de ingesta** en dev y test (los logs son la sorpresa de costo más
-       común).
-3. [ ] Container Apps environment por ambiente (`cae-zrn-dev`, `-test`, `-prod`), con perfil de consumo.
+       común). Dev: `log-zrn-dev` (30 días, 0.5 GB diarios), creado el 30/12/2026.
+3. [ ] Container Apps environment por ambiente (`cae-zrn-dev`, `-test`, `-prod`), con perfil de consumo. Dev:
+       `cae-zrn-dev` creado el 30/12/2026 (dominio por defecto `agreeableplant-3f19c6fb.eastus2.azurecontainerapps.io`).
 4. [ ] Correo:
    - [ ] Email Communication Service + Communication Services en `noprod` con el **dominio administrado por Azure**
          (para dev y test, sin tocar el DNS).
