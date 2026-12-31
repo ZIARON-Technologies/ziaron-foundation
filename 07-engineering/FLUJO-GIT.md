@@ -48,7 +48,7 @@ prod) y deja cada versión identificada.
 
 ## Migraciones de base de datos
 
-Todo el equipo desarrolla contra la **base de dev compartida** (`sqldb-zrn-isp-dev`). Las ramas **sin** migración (la
+Todo el equipo desarrolla contra la **base de dev compartida** (`InvoiceSystemPE` en `sql-zrn-dev`). Las ramas **sin** migración (la
 mayoría) no siguen nada especial. Las ramas **con** migración siguen el **turno de migración**:
 
 | Paso | Qué hace el desarrollador |

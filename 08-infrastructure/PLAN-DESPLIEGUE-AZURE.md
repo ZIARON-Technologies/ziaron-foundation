@@ -204,9 +204,9 @@ Decidido el 30/12/2026.
 
 | Servidor | Bases | Quién cambia el esquema |
 |---|---|---|
-| `sql-zrn-dev` | `sqldb-zrn-isp-dev` (y la de cada producto futuro) | El despliegue, más la migración de quien tiene el [turno](../07-engineering/FLUJO-GIT.md#migraciones-de-base-de-datos) |
-| `sql-zrn-test` | `sqldb-zrn-isp-test` | Solo el despliegue |
-| `sql-zrn-prod` | `sqldb-zrn-isp-prod` | Solo el despliegue, con aprobación |
+| `sql-zrn-dev` | `InvoiceSystemPE` (y la de cada producto futuro) | El despliegue, más la migración de quien tiene el [turno](../07-engineering/FLUJO-GIT.md#migraciones-de-base-de-datos) |
+| `sql-zrn-test` | `InvoiceSystemPE` | Solo el despliegue |
+| `sql-zrn-prod` | `InvoiceSystemPE` | Solo el despliegue, con aprobación |
 
 - El servidor es un contenedor lógico y **no se cobra**; se cobra cada base. Separar los ambientes no cuesta más y
   cada uno tiene sus propios permisos, firewall y administradores.
@@ -268,7 +268,7 @@ guiones o tienen límite de longitud, por eso el código de empresa (`zrn`) y de
 | Container Apps environment | `cae-zrn-prod` (compartido por los productos del ambiente) |
 | Container App | `ca-zrn-isp-api-prod`, `ca-zrn-isp-worker-prod`, `ca-zrn-isp-ui-prod` |
 | Job de migraciones | `caj-zrn-isp-migrar-prod` |
-| SQL server / base | `sql-zrn-prod` / `sqldb-zrn-isp-prod` (ver [bases de datos](#bases-de-datos-y-acceso)) |
+| SQL server / base | `sql-zrn-prod` / `InvoiceSystemPE`: la base se llama igual en todos los ambientes (ver [bases de datos](#bases-de-datos-y-acceso)) |
 | Key Vault (máx. 24) | `kv-zrn-isp-prod` |
 | Storage (sin guiones, máx. 24) | `stzrnispprod` |
 | Application Insights | `appi-zrn-isp-prod` |
@@ -378,7 +378,7 @@ Los cambios de la tabla de la sección 3, en una rama `feature/*` desde `develop
 
 Con el módulo `bicep/producto` y los parámetros de cada ambiente:
 
-1. [ ] Base `sqldb-zrn-isp-<amb>` en el servidor `sql-zrn-<amb>` (oferta gratuita en dev/test; ver
+1. [ ] Base `InvoiceSystemPE` en el servidor `sql-zrn-<amb>` (oferta gratuita en dev/test; ver
        [bases de datos](#bases-de-datos-y-acceso)). Administrador de SQL = grupo de Entra ID; sin usuarios
        con contraseña. Las identidades de `api`, `worker` y del job obtienen solo los permisos que usan.
 2. [ ] Key Vault con RBAC, *soft delete* y **protección contra purga** (en prod). Secretos: `Jwt:Clave`, claves de

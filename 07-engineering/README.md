@@ -47,9 +47,14 @@ agente (Claude, Codex) que trabaje en ellos. Lo propio de cada producto vive en 
 
 ## Nombres
 
-- Carpetas y repositorios en inglés (`HardwareStoreSystem-API`, `03-products/hardware-store-system`); contenido,
-  documentación y textos de la interfaz en español. Rutas de la API y nombres técnicos (`/api/health`,
-  `/api/health/ready`) en un solo idioma, sin mezclar.
+- **Todo el código en inglés** (decisión 28): clases, métodos, variables, archivos, carpetas, rutas de la API y de
+  pantallas, tablas, columnas, claves de configuración y campos JSON; un solo idioma por nombre, sin mezclar
+  ([GEN-04](development-rules/GENERALES.md)). Se permiten marcas y siglas (`Azure`, `Sunat`, `Ruc`, `Igv`). Los
+  términos del dominio salen del glosario de cada producto.
+- **Lo que lee una persona va en su idioma**: los textos de la interfaz, los mensajes y los correos se obtienen por
+  clave e idioma ([GEN-10](development-rules/GENERALES.md)), con códigos BCP 47 (`es-PE` por defecto, `es-CL`,
+  `en-US`). La documentación, los comentarios y los commits siguen en español.
+- Carpetas y repositorios en inglés (`HardwareStoreSystem-API`, `03-products/hardware-store-system`).
 - Cada producto tiene un código interno de 3 letras (`isp`, `hss`, `ros`…) para Azure, presupuestos y etiquetas; ver
   [identidad de cada producto](../03-products/README.md#identidad-de-cada-producto).
 
