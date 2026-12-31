@@ -354,6 +354,8 @@ producción sin pruebas.
    - [ ] En `prod`: dominio personalizado `notificaciones.ziaron.com`; copiar al DNS los registros de verificación,
          SPF y DKIM (2 registros); agregar **DMARC** (empezar con `p=none` y un correo de reportes, endurecer luego).
    - [ ] Remitente `no-responder@notificaciones.ziaron.com`, nombre visible "InvoiceSystem".
+   - Estado (30/12/2026): `ecs-zrn` y `acs-zrn` ya existen en `rg-zrn-correo` (West US 2) con el dominio
+     `notificaciones.ziaron.com` enlazado y verificado (dominio, SPF, DKIM y DKIM2). Falta el registro DMARC.
 5. [ ] Identidades de despliegue para GitHub (una por ambiente) con credenciales federadas (OIDC), cada una solo con
        permisos sobre los grupos de recursos de su ambiente.
 
@@ -431,6 +433,10 @@ Checklist (todo debe estar en "sí" antes de abrir a clientes):
       versionado de Blob; plazo legal de conservación de comprobantes confirmado con un contador. **[Decidir]**
 - [ ] Alertas: errores 5xx, latencia, Worker detenido, cola de emisión atascada, rechazos de SUNAT, certificados por
       vencer, presupuesto.
+- [ ] Estado de los servicios externos (SUNAT beta y producción, Izipay, Culqi, correo de Azure, consulta RUC/DNI):
+      endpoint propio solo para administradores de la plataforma, con comprobaciones livianas (sin emitir ni cobrar)
+      y resultado en caché, más su alerta. **No** va en `/api/health/ready`: ese endpoint es público y Azure lo
+      consulta cada pocos segundos para decidir el tráfico; solo comprueba lo propio (base, almacenamiento, secretos).
 - [ ] Prueba de disponibilidad (*availability test*) sobre `invoicesystem.ziaron.com`.
 - [ ] Documentos públicos: términos, privacidad (Ley 29733 de datos personales), condiciones de pago.
 - [ ] Runbooks escritos: revertir versión, restaurar base, rotar un secreto, qué hacer si SUNAT no responde.
